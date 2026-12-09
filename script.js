@@ -4,7 +4,9 @@
 // ==========================================
 
 const RAW_MOUNTAINS = [
-    // ---------- EASY ----------
+    // ==========================================
+    // 1. EASY (1/9 – 3/9)
+    // ==========================================
     ["Viper's Peak", "Toril, Davao City", "easy", 6.9900, 125.4500, 1],
     ["Layag Peak", "Toril, Davao City", "easy", 6.9700, 125.4400, 1],
     ["Green Mountain View", "Tugbok, Davao City", "easy", 7.1000, 125.5000, 1],
@@ -15,7 +17,9 @@ const RAW_MOUNTAINS = [
     ["Linantao Peak", "New Corella, Davao del Norte", "easy", 7.6000, 125.8000, 1],
     ["Bong Bato Peak", "Matanao, Davao del Sur", "easy", 6.7200, 125.2300, 1],
     ["Kagan Dinagsaan Peak", "Banaybanay, Davao Oriental", "easy", 6.9700, 126.0100, 1],
+    ["Mt. Dinagsaan", "Davao Oriental · 760 MASL", "easy", 6.9700, 126.0100, 1],
     ["Mt. Mambutig", "Tarragona, Davao Oriental", "easy", 6.9500, 126.4000, 1],
+    ["Mt. Matiao", "Mati City, Davao Oriental", "easy", 6.9000, 126.2000, 1],
 
     ["Panimahawa Ridge", "Impasug-ong, Bukidnon", "easy", 8.3000, 125.0000, 1],
     ["Mt. Alig", "Talakag, Bukidnon", "easy", 8.2300, 124.6000, 1],
@@ -23,42 +27,79 @@ const RAW_MOUNTAINS = [
     ["Capistrano Hill", "Malaybalay, Bukidnon", "easy", 8.1600, 125.1200, 1],
     ["Mt. Baclasan", "Malaybalay, Bukidnon", "easy", 8.1200, 125.1500, 1],
     ["Mt. Palaopao", "Sumilao, Bukidnon", "easy", 8.3300, 124.9700, 1],
+    ["Abiogan Ridge", "Bukidnon", "easy", 8.1000, 125.0000, 1],
+    ["Mt. Kibuwa", "Bukidnon", "easy", 8.0000, 125.0000, 1],
+    ["Mt. Pinulutan", "Bukidnon", "easy", 8.0000, 125.0000, 1],
+    ["Mt. Mimbilisan", "Misamis Oriental", "easy", 8.5000, 124.5000, 1],
     ["Mt. Anggas", "Gitagum, Misamis Oriental", "easy", 8.5800, 124.4000, 1],
     ["Mt. Sipaka", "Talisayan, Misamis Oriental", "easy", 8.5500, 124.8500, 1],
     ["Mount Agad-Agad", "Iligan City, Lanao del Norte", "easy", 8.2100, 124.2900, 1],
 
     ["Sanchez Peak", "General Santos City, South Cotabato", "easy", 6.1500, 125.2000, 1],
     ["Buko-Buko Peak", "General Santos City, South Cotabato", "easy", 6.1200, 125.1800, 1],
+    ["Kolon Peak", "South Cotabato · 714 MASL", "easy", 6.3000, 124.9500, 1],
     ["The Grand La Palmera Mountain Ridge", "Columbio, Sultan Kudarat", "easy", 6.7700, 124.9000, 1],
     ["Sumalili Peak / Hugot Mountain", "Arakan, North Cotabato", "easy", 7.3700, 125.1700, 1],
+    ["Nangkaan Ridge", "North Cotabato · 620 MASL", "easy", 7.1000, 124.9500, 1],
     ["Mount Mayapay", "Butuan City, Agusan del Norte", "easy", 8.9500, 125.5400, 1],
     ["Mt. Magdiwata", "San Francisco, Agusan del Sur", "easy", 8.5000, 125.9700, 1],
     ["Linabo Peak", "Dipolog City, Zamboanga del Norte", "easy", 8.5800, 123.3400, 1],
+    ["Mt. Ilihan", "Zamboanga del Norte · 500 MASL", "easy", 8.5500, 123.3500, 1],
+    ["Mt. Tapi", "Zamboanga del Norte · 700 MASL", "easy", 8.4500, 123.2500, 1],
+    ["Mt. Dupungan", "Zamboanga del Sur · 396 MASL", "easy", 7.9000, 123.4000, 1],
     ["Mt. Pulong Bato", "Zamboanga City", "easy", 6.9500, 122.0800, 1],
+    ["Mt. Pasonanca", "Pasonanca Natural Park, Zamboanga City", "easy", 7.1000, 122.0500, 1],
     ["Mt. Minandar", "Datu Odin Sinsuat, Maguindanao del Norte", "easy", 7.2000, 124.4000, 1],
     ["Bud Bongao", "Bongao, Tawi-Tawi", "easy", 5.0333, 119.7667, 0],
 
-    // ---------- INTERMEDIATE ----------
+    // ==========================================
+    // 2. INTERMEDIATE (4/9 – 6/9)
+    // ==========================================
     ["Mt. Loay Nature Park", "Santa Cruz, Davao del Sur", "intermediate", 6.8300, 125.4000, 1],
     ["Mt. Dinor", "Santa Cruz, Davao del Sur", "intermediate", 6.8500, 125.3800, 1],
     ["Bamboo Peak / Buntod ta Laya", "Santa Cruz, Davao del Sur", "intermediate", 6.8300, 125.4000, 1],
     ["Mt. Tipolog", "Tamayong, Davao City", "intermediate", 7.1800, 125.4500, 1],
     ["Mt. Sibulan", "Santa Cruz, Davao del Sur", "intermediate", 6.8800, 125.4000, 1],
+    ["Mt. Mayo", "Davao Oriental · 1,738 MASL", "intermediate", 7.2500, 126.2500, 1],
+    ["Mt. Kalumotan", "Davao de Oro", "intermediate", 7.4000, 126.1000, 1],
+    ["Posto Pierro", "Davao de Oro", "intermediate", 7.4000, 126.0000, 1],
+    ["Mount Monkeyawa", "Santa Maria, Davao Occidental", "intermediate", 6.5500, 125.4500, 1],
 
     ["Mt. Kulago", "Impasug-ong, Bukidnon", "intermediate", 8.3000, 125.0000, 1],
     ["Mt. Kiamo", "Malaybalay, Bukidnon", "intermediate", 8.0000, 125.1000, 1],
+    ["Mt. Tangkulangan", "Bukidnon · 1,678 MASL", "intermediate", 7.8500, 124.7500, 1],
+    ["Mt. Kaatoan", "Bukidnon", "intermediate", 8.0000, 125.0000, 1],
+    ["Mt. Kalo-Kalo", "Bukidnon", "intermediate", 8.0000, 125.0000, 1],
+    ["Mt. Pigngalngalan", "Bukidnon", "intermediate", 8.0000, 125.0000, 1],
+    ["Mt. Inayawan", "Lanao del Norte", "intermediate", 8.1500, 124.0000, 1],
     ["Mount Hibok-Hibok", "Mambajao, Camiguin", "intermediate", 9.2000, 124.6747, 0],
     ["Mount Timpoong", "Camiguin", "intermediate", 9.1667, 124.7000, 1],
     ["Mt. Mambajao", "Camiguin", "intermediate", 9.2500, 124.7200, 1],
 
     ["Mount Parker / Melibengoy – Lake Holon", "T'boli, South Cotabato", "intermediate", 6.1167, 124.8667, 1],
     ["Landayao Peak", "Tupi, South Cotabato", "intermediate", 6.3300, 125.0300, 1],
+    ["Bulldog Peak", "South Cotabato · 1,673 MASL", "intermediate", 6.2000, 124.9000, 1],
+    ["Kafok Peak", "South Cotabato · 1,047 MASL", "intermediate", 6.2500, 124.9500, 1],
+    ["Mt. Three Kings", "South Cotabato", "intermediate", 6.1000, 124.9000, 1],
+    ["Mt. Latian", "Sarangani", "intermediate", 6.3000, 125.1000, 1],
+    ["Ugis Peak", "Sultan Kudarat · 930 MASL", "intermediate", 6.5500, 124.7000, 1],
     ["Mt. Sinaka", "Arakan, North Cotabato", "intermediate", 7.3700, 125.1500, 1],
+
+    ["Kasunugan Peak", "Agusan del Norte · 350 MASL", "intermediate", 8.9500, 125.5500, 1],
+    ["Mt. Palhi", "Dinagat Islands · 730 MASL", "intermediate", 9.9500, 125.6500, 1],
+    ["Mt. Kambinlio", "Dinagat Islands, Surigao del Norte", "intermediate", 10.1000, 125.6000, 1],
+    ["Mt. Redondo", "Dinagat Islands, Surigao del Norte", "intermediate", 10.2000, 125.6000, 1],
     ["Mount Dapiak", "Zamboanga del Norte", "intermediate", 8.4000, 123.3000, 1],
     ["Mt. Ampiro", "Zamboanga del Norte / Misamis Occidental", "intermediate", 8.4000, 123.6000, 1],
     ["Mt. Sugar Loaf", "Zamboanga del Sur", "intermediate", 7.8000, 123.4000, 1],
+    ["Mt. Timolan", "Zamboanga del Sur · 1,177 MASL", "intermediate", 7.9500, 123.4500, 1],
+    ["Mt. Murok", "Zamboanga del Sur · 1,300 MASL", "intermediate", 7.9000, 123.5000, 1],
+    ["Mt. Pinukis", "Zamboanga del Sur · 1,532 MASL", "intermediate", 7.9500, 123.4500, 1],
+    ["Mount Sining Capan", "Basilan", "intermediate", 6.5500, 122.0000, 1],
 
-    // ---------- MAJOR / TECHNICAL ----------
+    // ==========================================
+    // 3. MAJOR / TECHNICAL (7/9 – 9/9)
+    // ==========================================
     ["Mount Apo", "Davao del Sur / North Cotabato · 2,954 MASL", "major", 6.9873, 125.2704, 0],
     ["Mt. Talomo", "Davao City / Davao del Sur · 2,674 MASL", "major", 6.9800, 125.2200, 1],
     ["Mt. Tagubud", "Maragusan / New Bataan, Davao de Oro · 2,670 MASL", "major", 7.3000, 126.0800, 1],
@@ -76,80 +117,31 @@ const RAW_MOUNTAINS = [
     ["Mt. Tuminungan", "Bukidnon · 2,400 MASL", "major", 8.0000, 125.0000, 1],
     ["Mount Kilakron", "Bukidnon · 2,329 MASL", "major", 8.0000, 125.0000, 1],
     ["Mt. Mangaban", "Bukidnon", "major", 7.9000, 125.0000, 1],
+    ["Mt. Tago Range", "Bukidnon", "major", 8.4000, 125.1000, 1],
 
     ["Mount Balatukan", "Gingoog / Claveria, Misamis Oriental · 2,450 MASL", "major", 8.6000, 125.1000, 1],
     ["Mount Malindang", "Misamis Occidental · 2,404 MASL", "major", 8.2167, 123.6333, 0],
     ["Mount Lumot", "Gingoog / Claveria, Misamis Oriental · 2,253 MASL", "major", 8.5800, 125.0500, 1],
     ["Mount Sumagaya", "Claveria, Misamis Oriental / Pantaron Range · 2,247 MASL", "major", 8.5500, 125.1000, 1],
     ["Mt. Iniaoan", "Nunungan, Lanao del Norte · 2,204 MASL", "major", 7.8300, 123.9500, 1],
+
     ["Mount Matutum", "Tupi, South Cotabato · 2,286 MASL", "major", 6.3667, 125.0000, 0],
     ["Mt. Busa", "Sarangani / South Cotabato · 2,083 MASL", "major", 5.9700, 125.1000, 1],
+    ["Mt. Pitot Kalabaw", "Sultan Kudarat · 1,503 MASL", "major", 6.5500, 124.6500, 1],
+    ["Mt. Daguma", "Daguma Range, Sultan Kudarat / South Cotabato", "major", 6.5000, 124.7000, 1],
     ["Mount Hilong-Hilong", "Agusan del Norte / Surigao del Sur · 2,012 MASL", "major", 9.1000, 125.7000, 1],
     ["Mt. Mabaho", "Agusan del Norte · 1,860 MASL", "major", 9.1000, 125.5000, 1],
+    ["Mt. Agutuganon", "Agusan del Sur", "major", 8.7000, 126.2000, 1],
+    ["Mt. Pasian", "Agusan del Sur", "major", 8.6000, 126.1000, 1],
     ["Mt. Legaspi", "Surigao del Norte · 1,170 MASL", "major", 9.7800, 125.4900, 1],
-    ["Mount Piapayungan / Blue Mountain", "Lanao del Sur / Cotabato · 2,815 MASL", "major", 7.5500, 124.3000, 1],
-    ["Mount Ragang / Makaturing", "Lanao del Sur / Cotabato · Restricted access", "major", 7.6914, 124.5058, 0],
-
-    // ---------- ADDITIONAL UNRATED PEAKS ----------
-    ["Abiogan Ridge", "Bukidnon", "unrated", 8.1000, 125.0000, 1],
-    ["Mt. Kaatoan", "Bukidnon", "unrated", 8.0000, 125.0000, 1],
-    ["Mt. Kalo-Kalo", "Bukidnon", "unrated", 8.0000, 125.0000, 1],
-    ["Mt. Kibuwa", "Bukidnon", "unrated", 8.0000, 125.0000, 1],
-    ["Mt. Pinulutan", "Bukidnon", "unrated", 8.0000, 125.0000, 1],
-    ["Mt. Pigngalngalan", "Bukidnon", "unrated", 8.0000, 125.0000, 1],
-    ["Mt. Kalumotan", "Davao de Oro", "unrated", 7.4000, 126.1000, 1],
-    ["Posto Pierro", "Davao de Oro", "unrated", 7.4000, 126.0000, 1],
-    ["Mount Monkeyawa", "Santa Maria, Davao Occidental", "unrated", 6.5500, 125.4500, 1],
-    ["Mount Sining Capan", "Basilan", "unrated", 6.5500, 122.0000, 1],
-    ["Mt. Kambinlio", "Dinagat Islands, Surigao del Norte", "unrated", 10.1000, 125.6000, 1],
-    ["Mt. Redondo", "Dinagat Islands, Surigao del Norte", "unrated", 10.2000, 125.6000, 1],
-    ["Mt. Pasonanca", "Pasonanca Natural Park, Zamboanga City", "unrated", 7.1000, 122.0500, 1],
-    ["Mt. Matiao", "Mati City, Davao Oriental", "unrated", 6.9000, 126.2000, 1],
-    ["Mt. Mimbilisan", "Misamis Oriental", "unrated", 8.5000, 124.5000, 1],
-    ["Mt. Daguma", "Daguma Range, Sultan Kudarat / South Cotabato", "unrated", 6.5000, 124.7000, 1],
-
-    // AGUSAN AND CARAGA
-    ["Kasunugan Peak", "Agusan del Norte · 350 MASL", "intermediate", 8.9500, 125.5500, 1],
-    ["Mt. Palhi", "Dinagat Islands · 730 MASL", "intermediate", 9.9500, 125.6500, 1],
     ["Mt. Kanytagtiw", "Surigao del Norte · 1,027 MASL", "major", 9.7500, 125.4500, 1],
-    ["Mt. Agutuganon", "Agusan del Sur · UNRATED", "unrated", 8.7000, 126.2000, 1],
-    ["Mt. Pasian", "Agusan del Sur · UNRATED", "unrated", 8.6000, 126.1000, 1],
-
-    // BUKIDNON AND NORTHERN MINDANAO
-    ["Mt. Tangkulangan", "Bukidnon · 1,678 MASL", "intermediate", 7.8500, 124.7500, 1],
-    ["Mt. Inayawan", "Lanao del Norte · UNRATED", "unrated", 8.1500, 124.0000, 1],
-    ["Mt. Tago Range", "Bukidnon · UNRATED", "unrated", 8.4000, 125.1000, 1],
-
-    // DAVAO REGION
-    ["Mt. Mayo", "Davao Oriental · 1,738 MASL", "intermediate", 7.2500, 126.2500, 1],
-    ["Mt. Dinagsaan", "Davao Oriental · 760 MASL", "easy", 6.9700, 126.0100, 1],
-
-    // SOCCSKSARGEN
-    ["Bulldog Peak", "South Cotabato · 1,673 MASL", "intermediate", 6.2000, 124.9000, 1],
-    ["Kafok Peak", "South Cotabato · 1,047 MASL", "intermediate", 6.2500, 124.9500, 1],
-    ["Kolon Peak", "South Cotabato · 714 MASL", "easy", 6.3000, 124.9500, 1],
-    ["Nangkaan Ridge", "North Cotabato · 620 MASL", "easy", 7.1000, 124.9500, 1],
-    ["Mt. Pitot Kalabaw", "Sultan Kudarat · 1,503 MASL", "major", 6.5500, 124.6500, 1],
-    ["Ugis Peak", "Sultan Kudarat · 930 MASL", "intermediate", 6.5500, 124.7000, 1],
-
-    // ZAMBOANGA PENINSULA
-    ["Mt. Ilihan", "Zamboanga del Norte · 500 MASL", "easy", 8.5500, 123.3500, 1],
-    ["Mt. Tapi", "Zamboanga del Norte · 700 MASL", "easy", 8.4500, 123.2500, 1],
-    ["Mt. Timolan", "Zamboanga del Sur · 1,177 MASL", "intermediate", 7.9500, 123.4500, 1],
-    ["Mt. Dupungan", "Zamboanga del Sur · 396 MASL", "easy", 7.9000, 123.4000, 1],
-    ["Mt. Murok", "Zamboanga del Sur · 1,300 MASL", "intermediate", 7.9000, 123.5000, 1],
-    ["Mt. Pinukis", "Zamboanga del Sur · 1,532 MASL", "intermediate", 7.9500, 123.4500, 1],
-
-    // LANAO DEL SUR
-    ["Mt. Butig", "Lanao del Sur · UNRATED", "unrated", 7.7500, 124.3000, 1],
-
-    // SARANGANI AND SOUTHERN MINDANAO
-    ["Mt. Latian", "Sarangani · UNRATED", "unrated", 6.3000, 125.1000, 1],
-    ["Mt. Three Kings", "South Cotabato · UNRATED", "unrated", 6.1000, 124.9000, 1]
+    ["Mount Piapayungan / Blue Mountain", "Lanao del Sur / Cotabato · 2,815 MASL", "major", 7.5500, 124.3000, 1],
+    ["Mt. Butig", "Lanao del Sur", "major", 7.7500, 124.3000, 1],
+    ["Mount Ragang / Makaturing", "Lanao del Sur / Cotabato · Restricted access", "major", 7.6914, 124.5058, 0]
 ];
 
 // ==========================================
-// RICH TRAIL METADATA & WAYPOINTS
+// RICH TRAIL METADATA & WAYPOINTS (ALL PEAKS)
 // ==========================================
 
 const TRAIL_PROFILES = {
@@ -185,7 +177,7 @@ const TRAIL_PROFILES = {
         ]
     },
     "mount dulang dulang": {
-        jumpOff: "Brgy. Songco, Lantapan, Bukidnon",
+        jumpOff: "Sitio Bol-ogan, Brgy. Songco, Lantapan, Bukidnon",
         duration: "2D1N (11–14 hrs total)",
         distanceKm: 14.0,
         overnight: true,
@@ -193,19 +185,19 @@ const TRAIL_PROFILES = {
         permits: "PAMB clearance, Talaandig tribal ritual coordination, and mandatory local guide.",
         bestMonths: "February – May",
         waypoints: [
-            { lat: 7.9680, lon: 124.9480, ele: 1480, label: "Songco Jump-off" },
-            { lat: 7.9790, lon: 124.9390, ele: 1960, label: "Bol-ogan Camp" },
-            { lat: 7.9910, lon: 124.9300, ele: 2510, label: "Cloud Forest Ridge" },
+            { lat: 7.9680, lon: 124.9480, ele: 1480, label: "Bol-ogan / Songco Jump-off" },
+            { lat: 7.9790, lon: 124.9390, ele: 1960, label: "Manny's Garden / Camp" },
+            { lat: 7.9910, lon: 124.9300, ele: 2510, label: "Mossy Cloud Ridge" },
             { lat: 8.0000, lon: 124.9200, ele: 2938, label: "Mt. Dulang-Dulang Summit" }
         ]
     },
     "mount kalatungan": {
-        jumpOff: "Brgy. Mendis, Pangantucan, Bukidnon",
+        jumpOff: "Brgy. Mendis, Pangantucan / Brgy. Miarayon, Talakag, Bukidnon",
         duration: "2D1N – 3D2N (12–16 hrs total)",
         distanceKm: 15.4,
         overnight: true,
         waterAvailability: "Stream near mid-trail / Dwarf Bamboo Camp; carry extra water for upper ridge.",
-        permits: "Pangantucan LGU / Tourism advance booking, ID, seedling fee, and Talaandig ritual items (live chicken, wine, coins, cloth strips) + accredited guide.",
+        permits: "LGU / Tourism advance booking, ID, seedling fee, and Talaandig ritual items + accredited guide.",
         bestMonths: "February – May",
         waypoints: [
             { lat: 7.9320, lon: 124.8380, ele: 1460, label: "Mendis Basecamp" },
@@ -214,34 +206,166 @@ const TRAIL_PROFILES = {
             { lat: 7.9550, lon: 124.8025, ele: 2880, label: "Mt. Kalatungan Summit" }
         ]
     },
-    "mount parker melibengoy lake holon": {
-        jumpOff: "Brgy. Salacafe, T'boli, South Cotabato (via T'boli Proper)",
-        duration: "Dayhike or 2D1N (3–4 hrs to lake; 5–7 hrs loop)",
-        distanceKm: 7.8,
+    "mount maagnaw": {
+        jumpOff: "Sitio Bul-ogan, Lantapan, Bukidnon",
+        duration: "2D1N – 3D2N (14–20 hrs total)",
+        distanceKm: 17.5,
         overnight: true,
-        waterAvailability: "Lake Holon crater lake and trail water points available; filter or boil before drinking.",
-        permits: "Register at T'boli Municipal Tourism Office for briefing, environmental/cultural fees, and accredited T'boli guide/habal-habal.",
-        bestMonths: "January – May, September – November",
-        waypoints: [
-            { lat: 6.1360, lon: 124.8920, ele: 1180, label: "Salacafe Jump-off" },
-            { lat: 6.1285, lon: 124.8810, ele: 1450, label: "Sitio Kule / Mid-Trail" },
-            { lat: 6.1215, lon: 124.8720, ele: 1750, label: "Crater Rim View Deck" },
-            { lat: 6.1167, lon: 124.8667, ele: 1490, label: "Lake Holon / Parker Basin" }
-        ]
-    },
-    "mount hamiguitan": {
-        jumpOff: "Brgy. La Union, San Isidro, Davao Oriental",
-        duration: "3D2N (16–20 hrs total)",
-        distanceKm: 26.0,
-        overnight: true,
-        waterAvailability: "Water points at designated lower/mid sanctuary camps; limited in upper bonsai forest.",
-        permits: "Advance DENR-PAMB / PASu climb permit, government ID, medical certificate, trekking fee, and mandatory guide/porter ratio (1:5).",
+        waterAvailability: "Forest water points along lower/mid trail; carry extra water for exposed summit push.",
+        permits: "DENR-PAMB / Lantapan tourism clearance, tribal coordination, and accredited guide.",
         bestMonths: "February – May",
         waypoints: [
-            { lat: 6.7420, lon: 126.1420, ele: 240, label: "La Union Sanctuary Gate" },
-            { lat: 6.7320, lon: 126.1510, ele: 860, label: "Lower Forest Camp" },
-            { lat: 6.7235, lon: 126.1590, ele: 1240, label: "Bonsai / Pygmy Forest" },
-            { lat: 6.7167, lon: 126.1667, ele: 1620, label: "Mt. Hamiguitan Summit" }
+            { lat: 7.9740, lon: 124.9020, ele: 1520, label: "Lantapan Jump-off" },
+            { lat: 7.9830, lon: 124.8940, ele: 2050, label: "Mossy Ridge Camp" },
+            { lat: 7.9920, lon: 124.8890, ele: 2450, label: "High Saddle" },
+            { lat: 8.0000, lon: 124.8800, ele: 2742, label: "Mt. Maagnaw Summit" }
+        ]
+    },
+    "mount kilakron": {
+        jumpOff: "Sitio Cambangon, Brgy. Lilingayon, Valencia City, Bukidnon",
+        duration: "2D1N – 3D2N (12–16 hrs total)",
+        distanceKm: 14.8,
+        overnight: true,
+        waterAvailability: "Streams along forest approach; treat/filter water before drinking.",
+        permits: "Valencia / Bukidnon LGU & DENR coordination plus accredited local guide.",
+        bestMonths: "February – May",
+        waypoints: [
+            { lat: 7.9780, lon: 125.0200, ele: 1210, label: "Cambangon Jump-off" },
+            { lat: 7.9860, lon: 125.0130, ele: 1680, label: "Forest Camp" },
+            { lat: 7.9935, lon: 125.0065, ele: 2040, label: "Upper Ridge" },
+            { lat: 8.0000, lon: 125.0000, ele: 2329, label: "Mt. Kilakron Summit" }
+        ]
+    },
+    "mount tuminungan": {
+        jumpOff: "Sitio Kibanton, Impasug-ong, Bukidnon",
+        duration: "3D2N (16–22 hrs total)",
+        distanceKm: 19.0,
+        overnight: true,
+        waterAvailability: "Forest streams at lower/mid camps; carry 3L+ for technical ridge sections.",
+        permits: "DENR-PAMB, Impasug-ong LGU, and indigenous community clearance with experienced guide.",
+        bestMonths: "February – May",
+        waypoints: [
+            { lat: 7.9820, lon: 125.0240, ele: 1280, label: "Kibanton Jump-off" },
+            { lat: 7.9885, lon: 125.0160, ele: 1790, label: "Salimpukaw / Mid Camp" },
+            { lat: 7.9945, lon: 125.0080, ele: 2240, label: "Upper Forest Ridge" },
+            { lat: 8.0000, lon: 125.0000, ele: 2400, label: "Mt. Tuminungan Summit" }
+        ]
+    },
+    "panimahawa ridge": {
+        jumpOff: "Brgy. Impalutao, Impasug-ong, Bukidnon (via Sayre Highway)",
+        duration: "Dayhike or 2D1N (2–4 hrs roundtrip)",
+        distanceKm: 7.0,
+        overnight: false,
+        waterAvailability: "Carry 2L water from Impalutao; limited trail water on exposed ridge.",
+        permits: "Register at Impalutao jump-off / Impasug-ong Tourism and coordinate with local guides.",
+        bestMonths: "January – May, October – December",
+        waypoints: [
+            { lat: 8.2880, lon: 125.0120, ele: 720, label: "Impalutao Jump-off" },
+            { lat: 8.2940, lon: 125.0080, ele: 640, label: "River Ravine Crossing" },
+            { lat: 8.2975, lon: 125.0040, ele: 770, label: "Steep Ridge Assault" },
+            { lat: 8.3000, lon: 125.0000, ele: 840, label: "Panimahawa Ridge" }
+        ]
+    },
+    "mount kulago": {
+        jumpOff: "Brgy. Bontongon / Communal Ranch area, Impasug-ong, Bukidnon",
+        duration: "2D1N or Dayhike (4–6 hrs to camp/viewpoint)",
+        distanceKm: 9.5,
+        overnight: true,
+        waterAvailability: "Water source near campsite/river area; bring 2.5L+ for exposed grassland ascent.",
+        permits: "Impasug-ong Tourism registration, environmental/balsa/guide fees, and local guide.",
+        bestMonths: "February – May",
+        waypoints: [
+            { lat: 8.2850, lon: 124.9850, ele: 620, label: "Bontongon Jump-off" },
+            { lat: 8.2960, lon: 124.9920, ele: 590, label: "River Crossing" },
+            { lat: 8.3040, lon: 124.9960, ele: 790, label: "Grassland Campsite" },
+            { lat: 8.3000, lon: 125.0000, ele: 913, label: "Mt. Kulago Viewpoint" }
+        ]
+    },
+    "mount kiamo": {
+        jumpOff: "Brgy. Kibalabag / Can-ayan corridor, Malaybalay City, Bukidnon",
+        duration: "Dayhike or 2D1N (6–9 hrs)",
+        distanceKm: 11.2,
+        overnight: true,
+        waterAvailability: "River crossing near lower trail; carry 2.5L+ and treat/filter any water.",
+        permits: "Barangay / Malaybalay Tourism coordination and accredited local guide.",
+        bestMonths: "February – May",
+        waypoints: [
+            { lat: 7.9860, lon: 125.0860, ele: 1130, label: "Kibalabag Jump-off" },
+            { lat: 7.9910, lon: 125.0910, ele: 1380, label: "Forest Line Entry" },
+            { lat: 7.9955, lon: 125.0955, ele: 1620, label: "Pitcher Plant Ridge" },
+            { lat: 8.0000, lon: 125.1000, ele: 1823, label: "Mt. Kiamo Summit" }
+        ]
+    },
+    "mount palaopao": {
+        jumpOff: "Sitio Palaopao / Brgy. Kisolon, Sumilao, Bukidnon",
+        duration: "Dayhike (2–3 hrs roundtrip)",
+        distanceKm: 4.2,
+        overnight: false,
+        waterAvailability: "No reliable water on the hill; carry 1.5–2L from Sumilao.",
+        permits: "Coordinate with barangay/purok officials in Sumilao and secure a local guide.",
+        bestMonths: "January – May, October – December",
+        waypoints: [
+            { lat: 8.3180, lon: 124.9620, ele: 560, label: "Palaopao Jump-off" },
+            { lat: 8.3245, lon: 124.9665, ele: 710, label: "Upper Grassland Slope" },
+            { lat: 8.3300, lon: 124.9700, ele: 836, label: "Mt. Palaopao Summit" }
+        ]
+    },
+    "capistrano hill": {
+        jumpOff: "Brgy. Managok / Simaya area, Malaybalay City, Bukidnon",
+        duration: "Dayhike (2–3 hrs roundtrip)",
+        distanceKm: 3.8,
+        overnight: false,
+        waterAvailability: "Carry 1.5L water; no water source on the rocky summit.",
+        permits: "Register locally in Malaybalay / barangay and observe cliff safety rules.",
+        bestMonths: "January – May, October – December",
+        waypoints: [
+            { lat: 8.1520, lon: 125.1120, ele: 440, label: "Highway / Base Jump-off" },
+            { lat: 8.1565, lon: 125.1165, ele: 545, label: "Rocky Ascent" },
+            { lat: 8.1600, lon: 125.1200, ele: 610, label: "Capistrano Hill Summit" }
+        ]
+    },
+    "musuan peak": {
+        jumpOff: "Central Mindanao University (CMU) Area, Maramag, Bukidnon",
+        duration: "Dayhike (1.5–2.5 hrs roundtrip)",
+        distanceKm: 3.2,
+        overnight: false,
+        waterAvailability: "No water source on the peak; carry 1–1.5L from Maramag.",
+        permits: "Check local barangay / university access rules and weather advisory before ascending.",
+        bestMonths: "January – May, October – December",
+        waypoints: [
+            { lat: 7.8710, lon: 125.0580, ele: 340, label: "Maramag Base" },
+            { lat: 7.8748, lon: 125.0612, ele: 510, label: "Lower Grassy Slope" },
+            { lat: 7.8786, lon: 125.0644, ele: 646, label: "Musuan Peak" }
+        ]
+    },
+    "mount lumot": {
+        jumpOff: "Sitio Harrohay, Brgy. Lunotan, Gingoog City, Misamis Oriental",
+        duration: "2D1N – 3D2N (12–16 hrs total)",
+        distanceKm: 15.0,
+        overnight: true,
+        waterAvailability: "Forest streams near lower/mid camps; carry extra water for upper ridge.",
+        permits: "DENR / LGU clearance and local guide coordination in Gingoog / Claveria.",
+        bestMonths: "February – May",
+        waypoints: [
+            { lat: 8.5680, lon: 125.0380, ele: 1120, label: "Lunotan Jump-off" },
+            { lat: 8.5725, lon: 125.0425, ele: 1620, label: "Forest Camp" },
+            { lat: 8.5765, lon: 125.0465, ele: 1980, label: "Balatucan Ridge" },
+            { lat: 8.5800, lon: 125.0500, ele: 2253, label: "Mt. Lumot Summit" }
+        ]
+    },
+    "mount sumagaya": {
+        jumpOff: "Claveria, Misamis Oriental / Pantaron Range corridor",
+        duration: "2D1N – 3D2N (14–18 hrs total)",
+        distanceKm: 16.5,
+        overnight: true,
+        waterAvailability: "Streams along lower trail; treat/filter all water and carry 3L+.",
+        permits: "LGU / DENR and indigenous/local guide clearance prior to departure.",
+        bestMonths: "February – May",
+        waypoints: [
+            { lat: 8.5380, lon: 125.0880, ele: 1080, label: "Claveria Jump-off" },
+            { lat: 8.5435, lon: 125.0925, ele: 1540, label: "Pantaron Forest Camp" },
+            { lat: 8.5475, lon: 125.0965, ele: 1920, label: "Mossy Ridge" },
+            { lat: 8.5500, lon: 125.1000, ele: 2247, label: "Mt. Sumagaya Summit" }
         ]
     },
     "mount malindang": {
@@ -260,7 +384,7 @@ const TRAIL_PROFILES = {
         ]
     },
     "mount hibok hibok": {
-        jumpOff: "Ardent Hot Spring Trailhead, Mambajao, Camiguin",
+        jumpOff: "Ardent Hot Spring Trailhead / Brgy. Yumbing, Mambajao, Camiguin",
         duration: "Dayhike (6–8 hrs roundtrip)",
         distanceKm: 8.4,
         overnight: false,
@@ -272,6 +396,21 @@ const TRAIL_PROFILES = {
             { lat: 9.2120, lon: 124.6865, ele: 680, label: "Mossy Forest Station" },
             { lat: 9.2055, lon: 124.6805, ele: 1050, label: "Crater Rim Ascent" },
             { lat: 9.2000, lon: 124.6747, ele: 1332, label: "Mt. Hibok-Hibok Summit" }
+        ]
+    },
+    "mount hamiguitan": {
+        jumpOff: "Brgy. La Union, San Isidro, Davao Oriental",
+        duration: "3D2N (16–20 hrs total)",
+        distanceKm: 26.0,
+        overnight: true,
+        waterAvailability: "Water points at designated lower/mid sanctuary camps; limited in upper bonsai forest.",
+        permits: "Advance DENR-PAMB / PASu climb permit, government ID, medical certificate, trekking fee, and mandatory guide.",
+        bestMonths: "February – May",
+        waypoints: [
+            { lat: 6.7420, lon: 126.1420, ele: 240, label: "La Union Sanctuary Gate" },
+            { lat: 6.7320, lon: 126.1510, ele: 860, label: "Lower Forest Camp" },
+            { lat: 6.7235, lon: 126.1590, ele: 1240, label: "Bonsai / Pygmy Forest" },
+            { lat: 6.7167, lon: 126.1667, ele: 1620, label: "Mt. Hamiguitan Summit" }
         ]
     },
     "mount matutum": {
@@ -289,22 +428,23 @@ const TRAIL_PROFILES = {
             { lat: 6.3667, lon: 125.0000, ele: 2286, label: "Mt. Matutum Summit" }
         ]
     },
-    "musuan peak": {
-        jumpOff: "Central Mindanao University (CMU) Area, Maramag, Bukidnon",
-        duration: "Dayhike (1.5–2.5 hrs roundtrip)",
-        distanceKm: 3.2,
-        overnight: false,
-        waterAvailability: "No water source on the peak; carry 1–1.5L from Maramag.",
-        permits: "Check local barangay / university access rules and weather advisory before ascending.",
-        bestMonths: "January – May, October – December",
+    "mount parker melibengoy lake holon": {
+        jumpOff: "Brgy. Salacafe / Sitio Kule, T'boli, South Cotabato",
+        duration: "Dayhike or 2D1N (3–4 hrs to lake; 5–7 hrs loop)",
+        distanceKm: 7.8,
+        overnight: true,
+        waterAvailability: "Lake Holon crater lake and trail water points available; filter or boil before drinking.",
+        permits: "Register at T'boli Municipal Tourism Office for briefing, environmental/cultural fees, and accredited guide.",
+        bestMonths: "January – May, September – November",
         waypoints: [
-            { lat: 7.8710, lon: 125.0580, ele: 340, label: "Maramag Base" },
-            { lat: 7.8748, lon: 125.0612, ele: 510, label: "Lower Grassy Slope" },
-            { lat: 7.8786, lon: 125.0644, ele: 646, label: "Musuan Peak" }
+            { lat: 6.1360, lon: 124.8920, ele: 1180, label: "Salacafe Jump-off" },
+            { lat: 6.1285, lon: 124.8810, ele: 1450, label: "Sitio Kule / Mid-Trail" },
+            { lat: 6.1215, lon: 124.8720, ele: 1750, label: "Crater Rim View Deck" },
+            { lat: 6.1167, lon: 124.8667, ele: 1490, label: "Lake Holon / Parker Basin" }
         ]
     },
     "mount mayapay": {
-        jumpOff: "Brgy. Silongan / Bonbon, Butuan City, Agusan del Norte",
+        jumpOff: "Brgy. Bonbon / Silongan, Butuan City, Agusan del Norte",
         duration: "Dayhike (4–6 hrs roundtrip)",
         distanceKm: 6.8,
         overnight: false,
@@ -312,7 +452,7 @@ const TRAIL_PROFILES = {
         permits: "Register at Barangay / Butuan Tourism desk and coordinate with local guides.",
         bestMonths: "February – May",
         waypoints: [
-            { lat: 8.9380, lon: 125.5280, ele: 120, label: "Butuan Jump-off" },
+            { lat: 8.9380, lon: 125.5280, ele: 120, label: "Bonbon Jump-off" },
             { lat: 8.9435, lon: 125.5360, ele: 360, label: "Forest Trail Entry" },
             { lat: 8.9480, lon: 125.5450, ele: 540, label: "Ridge Trail" },
             { lat: 8.9500, lon: 125.5400, ele: 675, label: "Mt. Mayapay Peak" }
@@ -335,1026 +475,750 @@ const TRAIL_PROFILES = {
     }
 };
 
+// ==========================================
+// HELPERS & DATA NORMALIZATION
+// ==========================================
+
+function normalize(str = "") {
+    return str
+        .toLowerCase()
+        .replace(/\bmt\.?\b/g, "mount")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+}
+
+function parseMountains(raw) {
+    return raw.map(([name, locationStr, level, lat, lon, approx], idx) => {
+        const parts = locationStr.split("·").map(s => s.trim());
+        const region = parts[0] || locationStr;
+        const elevation = parts[1] || null;
+        return {
+            id: `mtn-${idx}`,
+            name,
+            locationStr,
+            region,
+            elevation,
+            level,
+            lat,
+            lon,
+            approxCoords: Boolean(approx),
+            restricted: /restricted/i.test(locationStr)
+        };
+    });
+}
+
+const MOUNTAINS = parseMountains(RAW_MOUNTAINS);
+
 function buildMountainMetadata(mountain) {
     const key = normalize(mountain.name);
-    const custom = TRAIL_PROFILES[key];
-    if (custom) return custom;
+    if (TRAIL_PROFILES[key]) return TRAIL_PROFILES[key];
 
     const maslMatch = mountain.elevation ? parseInt(mountain.elevation.replace(/,/g, ""), 10) : null;
     const summitEle = maslMatch || (
         mountain.level === "major" ? 2150 :
         mountain.level === "intermediate" ? 1280 : 640
     );
-    const baseEle = Math.max(80, Math.round(summitEle * 0.34));
+
+    const isRidge = /ridge/i.test(mountain.name);
+    const isPeakOrHill = /peak|hill|bongao/i.test(mountain.name) && mountain.level === "easy";
+    const overnight = mountain.level === "major" || (!isPeakOrHill && mountain.level === "intermediate" && summitEle >= 1200);
+
+    const baseEle = Math.max(60, Math.round(summitEle * (isRidge ? 0.58 : 0.34)));
     const mid1Ele = Math.round(baseEle + (summitEle - baseEle) * 0.42);
     const mid2Ele = Math.round(baseEle + (summitEle - baseEle) * 0.76);
 
-    const defaultsByLevel = {
-        easy: {
-            duration: "Dayhike (2–4 hrs roundtrip)",
-            distanceKm: 4.5,
-            overnight: false,
-            waterAvailability: "Limited trail water; carry 1.5–2L from the jump-off barangay.",
-            permits: "Barangay / LGU Tourism log-in & environmental fee; local guide recommended.",
-            bestMonths: "February – May, October – December"
-        },
-        intermediate: {
-            duration: "Dayhike or 2D1N (5–8 hrs)",
-            distanceKm: 8.2,
-            overnight: false,
-            waterAvailability: "Seasonal streams mid-trail; carry at least 2.5L from jump-off.",
-            permits: "Municipal Tourism / DENR registration and accredited local guide required.",
-            bestMonths: "February – May"
-        },
-        major: {
-            duration: "2D1N – 3D2N (10–16 hrs total)",
-            distanceKm: 13.5,
-            overnight: true,
-            waterAvailability: "Campsite water sources vary by season; verify with guide before ascent.",
-            permits: "Mandatory DENR-PAMB / LGU permit, waiver, and accredited mountain guide.",
-            bestMonths: "February – May"
-        },
-        unrated: {
-            duration: "Half-day to Overnight (Verify locally)",
-            distanceKm: 6.5,
-            overnight: false,
-            waterAvailability: "Unverified trail water; carry full supply (2–3L) from jump-off.",
-            permits: "Coordinate with local Barangay / Municipal Tourism Office prior to climb.",
-            bestMonths: "Dry months (February – May)"
-        }
+    const durationByLevel = {
+        easy: summitEle >= 700 ? "Dayhike (3–5 hrs roundtrip)" : "Dayhike (2–4 hrs roundtrip)",
+        intermediate: overnight ? "2D1N or Long Dayhike (7–10 hrs)" : "Dayhike (5–8 hrs roundtrip)",
+        major: summitEle >= 2500 ? "2D1N – 3D2N (14–20 hrs total)" : "2D1N (10–15 hrs total)"
     };
 
-    const base = defaultsByLevel[mountain.level] || defaultsByLevel.unrated;
-    const { lat, lon } = mountain.coordinates;
+    const distanceByLevel = {
+        easy: summitEle >= 700 ? 6.2 : 4.2,
+        intermediate: overnight ? 11.5 : 8.0,
+        major: summitEle >= 2500 ? 17.5 : 13.8
+    };
 
-    return {
-        jumpOff: `${mountain.region} Trailhead`,
-        duration: base.duration,
-        distanceKm: base.distanceKm,
-        overnight: base.overnight,
-        waterAvailability: base.waterAvailability,
-        permits: mountain.note
-            ? `${mountain.note}. Secure clearance from LGU / DENR before visiting.`
-            : base.permits,
-        bestMonths: base.bestMonths,
+    const waterByLevel = {
+        easy: "Limited trail water; carry 1.5–2L from the jump-off barangay.",
+        intermediate: "Seasonal streams or lower trail water; carry 2–2.5L and treat/filter before drinking.",
+        major: "Designated lower/mid camp water points only; carry 3L+ and purify all water."
+    };
+
+    const permitByLevel = {
+        easy: `Register at ${mountain.region} barangay/tourism desk; local guide recommended.`,
+        intermediate: `Coordinate with ${mountain.region} LGU tourism / barangay and secure an accredited local guide.`,
+        major: `DENR-PAMB / ${mountain.region} LGU clearance, medical check, and mandatory accredited guide required.`
+    };
+
+    const stepLat = mountain.level === "major" ? 0.014 : mountain.level === "intermediate" ? 0.010 : 0.006;
+    const stepLon = mountain.level === "major" ? 0.014 : mountain.level === "intermediate" ? 0.010 : 0.006;
+
+    const profile = {
+        jumpOff: `${mountain.region} Jump-off`,
+        duration: durationByLevel[mountain.level] || durationByLevel.easy,
+        distanceKm: distanceByLevel[mountain.level] || distanceByLevel.easy,
+        overnight,
+        waterAvailability: waterByLevel[mountain.level] || waterByLevel.easy,
+        permits: permitByLevel[mountain.level] || permitByLevel.easy,
+        bestMonths: mountain.level === "major" ? "February – May" : "January – May, October – December",
         waypoints: [
-            { lat: +(lat - 0.024).toFixed(4), lon: +(lon - 0.022).toFixed(4), ele: baseEle, label: "Jump-off" },
-            { lat: +(lat - 0.015).toFixed(4), lon: +(lon - 0.014).toFixed(4), ele: mid1Ele, label: "Station 1" },
-            { lat: +(lat - 0.007).toFixed(4), lon: +(lon - 0.006).toFixed(4), ele: mid2Ele, label: "Ridge Camp" },
-            { lat, lon, ele: summitEle, label: "Summit" }
+            { lat: mountain.lat - stepLat * 3, lon: mountain.lon - stepLon * 3, ele: baseEle, label: `${mountain.region.split(",")[0].trim()} Jump-off` },
+            { lat: mountain.lat - stepLat * 2, lon: mountain.lon - stepLon * 2, ele: mid1Ele, label: isRidge ? "Lower Ridge" : "Forest Approach" },
+            { lat: mountain.lat - stepLat, lon: mountain.lon - stepLon, ele: mid2Ele, label: "Upper Ascent" },
+            { lat: mountain.lat, lon: mountain.lon, ele: summitEle, label: `${mountain.name} Summit` }
         ]
     };
+
+    TRAIL_PROFILES[key] = profile;
+    return profile;
 }
 
 // ==========================================
-// NORMALIZE MOUNTAIN DATABASE
+// STATE & DOM REFERENCES
 // ==========================================
 
-function normalize(value) {
-    return String(value)
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\bmt\b\.?/g, "mount")
-        .replace(/[^a-z0-9 ]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-}
+const STORAGE_KEYS = {
+    API_KEY: "trailtrek_owm_key",
+    CHECKED: "trailtrek_checked_items"
+};
 
-const mountains = RAW_MOUNTAINS.map(
-    ([name, region, level, lat, lon, approx]) => {
-        const normalizedLevel = String(level).toLowerCase();
-        const elevationMatch = region.match(/([\d,]+)\s*MASL/);
-
-        const mountainObj = {
-            name,
-            region: region.split("·")[0].trim(),
-            elevation: elevationMatch ? elevationMatch[1] + " MASL" : null,
-            note: region.includes("Restricted") ? "Restricted access" : null,
-            level: normalizedLevel,
-            coordinates: { lat, lon },
-            approximate: approx === 1,
-            key: normalize(name + " " + region)
-        };
-
-        mountainObj.meta = buildMountainMetadata(mountainObj);
-        return mountainObj;
-    }
-);
-
-// ==========================================
-// STATE & DOM ELEMENTS
-// ==========================================
-
-let map = null;
-let activeMarker = null;
-let trailLayerGroup = null;
-let trailVisible = true;
 let selectedMountain = null;
-let latestWeatherSummary = null;
-let activeMetaTab = "overview";
-let checkedGearSet = new Set();
-let weatherRequest = 0;
-let suggestionItems = [];
-let activeSuggestion = -1;
+let currentWeather = null;
+let activeTab = "overview";
+let highlightedIndex = -1;
+let map = null;
+let marker = null;
+let trailLayer = null;
+let trailVisible = true;
+let checkedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKED) || "[]"));
 
-const searchInput = document.getElementById("mountainSearch");
-const difficultyFilter = document.getElementById("difficultyFilter");
-const suggestionBox = document.getElementById("suggestions");
-const infoBox = document.getElementById("mountainInfo");
+const el = {
+    searchInput: document.getElementById("mountainSearch"),
+    searchButton: document.getElementById("searchButton"),
+    suggestions: document.getElementById("suggestions"),
+    difficultyFilter: document.getElementById("difficultyFilter"),
+    searchStatus: document.getElementById("searchStatus"),
+    chips: document.querySelectorAll(".chip"),
+    mountainInfo: document.getElementById("mountainInfo"),
+    toggleTrailBtn: document.getElementById("toggleTrailBtn"),
+    elevationPanel: document.getElementById("elevationPanel"),
+    elevationTitle: document.getElementById("elevationTitle"),
+    elevationSubtitle: document.getElementById("elevationSubtitle"),
+    elevationStats: document.getElementById("elevationStats"),
+    elevationChartWrap: document.getElementById("elevationChartWrap"),
+    mapCaption: document.getElementById("mapCaption"),
+
+    weatherLocation: document.getElementById("weatherLocation"),
+    weatherRegion: document.getElementById("weatherRegion"),
+    weatherLoading: document.getElementById("weatherLoading"),
+    weatherData: document.getElementById("weatherData"),
+    temperature: document.getElementById("temperature"),
+    weatherDescription: document.getElementById("weatherDescription"),
+    feelsLike: document.getElementById("feelsLike"),
+    humidity: document.getElementById("humidity"),
+    wind: document.getElementById("wind"),
+    visibility: document.getElementById("visibility"),
+    weatherUpdated: document.getElementById("weatherUpdated"),
+    forecastList: document.getElementById("forecastList"),
+    hikingStatus: document.getElementById("hikingStatus"),
+    hikingReason: document.getElementById("hikingReason"),
+    apiKeyInput: document.getElementById("apiKey"),
+    saveKeyButton: document.getElementById("saveKeyButton"),
+
+    checklistSubtitle: document.getElementById("checklistSubtitle"),
+    checklistBadges: document.getElementById("checklistBadges"),
+    checklistProgressText: document.getElementById("checklistProgressText"),
+    checklistProgressFill: document.getElementById("checklistProgressFill"),
+    resetChecklistBtn: document.getElementById("resetChecklistBtn"),
+    checklistGrid: document.getElementById("checklistGrid")
+};
 
 // ==========================================
-// HELPERS
+// LEAFLET MAP
 // ==========================================
 
-function showStatus(message, isError = false) {
-    const status = document.getElementById("searchStatus");
-    status.textContent = message;
-    status.classList.toggle("error", isError);
+function initMap() {
+    map = L.map("map", { zoomControl: true }).setView([7.55, 125.0], 7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
 }
 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+function renderMapForMountain(mountain, meta) {
+    if (!map) return;
+
+    if (marker) map.removeLayer(marker);
+    if (trailLayer) map.removeLayer(trailLayer);
+
+    marker = L.marker([mountain.lat, mountain.lon])
+        .addTo(map)
+        .bindPopup(`
+            <div class="popup-title">${mountain.name}</div>
+            <div class="popup-sub">${mountain.locationStr}</div>
+        `)
+        .openPopup();
+
+    const coords = (meta.waypoints || []).map(wp => [wp.lat, wp.lon]);
+    if (coords.length > 1) {
+        trailLayer = L.polyline(coords, {
+            color: "#527b59",
+            weight: 4,
+            opacity: trailVisible ? 0.9 : 0,
+            dashArray: "6, 6"
+        }).addTo(map);
+        map.fitBounds(L.latLngBounds(coords).pad(0.25));
+    } else {
+        map.setView([mountain.lat, mountain.lon], 12);
+    }
+
+    el.toggleTrailBtn.classList.remove("hidden");
+    el.mapCaption.textContent = `${mountain.name} (${mountain.lat.toFixed(4)}° N, ${mountain.lon.toFixed(4)}° E) — ${meta.jumpOff}`;
 }
 
-function formatCoordinates(lat, lon) {
-    return Math.abs(lat).toFixed(4) +
-        "°" + (lat >= 0 ? "N" : "S") + ", " +
-        Math.abs(lon).toFixed(4) +
-        "°" + (lon >= 0 ? "E" : "W");
+// ==========================================
+// ELEVATION PROFILE
+// ==========================================
+
+function renderElevationProfile(mountain, meta) {
+    const waypoints = meta.waypoints || [];
+    if (waypoints.length < 2) {
+        el.elevationPanel.classList.add("hidden");
+        return;
+    }
+
+    el.elevationPanel.classList.remove("hidden");
+    el.elevationTitle.textContent = `📈 ${mountain.name} — Elevation Profile`;
+    el.elevationSubtitle.textContent = `${meta.jumpOff} · ~${meta.distanceKm} km`;
+
+    const eles = waypoints.map(w => w.ele);
+    const minEle = Math.min(...eles);
+    const maxEle = Math.max(...eles);
+    const gain = Math.max(0, maxEle - minEle);
+
+    el.elevationStats.innerHTML = `
+        <span>Min: <strong>${minEle}m</strong></span>
+        <span>Max: <strong>${maxEle}m</strong></span>
+        <span>Gain: <strong>+${gain}m</strong></span>
+    `;
+
+    const width = 640;
+    const height = 135;
+    const padX = 44;
+    const padY = 22;
+    const spanEle = Math.max(100, maxEle - minEle);
+
+    const points = waypoints.map((wp, i) => {
+        const x = padX + (i / (waypoints.length - 1)) * (width - padX * 2);
+        const y = height - padY - ((wp.ele - minEle) / spanEle) * (height - padY * 2);
+        return { ...wp, x, y };
+    });
+
+    const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+    const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(1)} ${(height - padY).toFixed(1)} L ${points[0].x.toFixed(1)} ${(height - padY).toFixed(1)} Z`;
+
+    const circlesAndLabels = points.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#527b59" stroke="#fff" stroke-width="1.5" />
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#294b32">${p.ele}m</text>
+        <text x="${p.x.toFixed(1)}" y="${height - 5}" text-anchor="middle" font-size="9" fill="#788477">${p.label.split("/")[0].trim()}</text>
+    `).join("");
+
+    el.elevationChartWrap.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="elevation-svg" role="img" aria-label="Elevation profile chart for ${mountain.name}">
+            <path d="${areaPath}" fill="rgba(82, 123, 89, 0.18)" />
+            <path d="${linePath}" fill="none" stroke="#527b59" stroke-width="2.5" />
+            ${circlesAndLabels}
+        </svg>
+    `;
 }
 
-function getDifficulty(level) {
-    const labels = {
-        easy: "Easy · 1/9–3/9",
-        intermediate: "Intermediate · 4/9–6/9",
-        major: "Major / Technical · 7/9–9/9",
-        unrated: "Additional / Unrated"
+// ==========================================
+// TABBED MOUNTAIN METADATA CARD
+// ==========================================
+
+function formatLevelBadge(level) {
+    const mapLabel = {
+        easy: "Easy (1/9–3/9)",
+        intermediate: "Intermediate (4/9–6/9)",
+        major: "Major / Technical (7/9–9/9)"
     };
-    return labels[level] || "Unrated";
+    return mapLabel[level] || mapLabel.easy;
 }
 
-// ==========================================
-// SEARCH & SUGGESTIONS
-// ==========================================
+function renderMountainInfo(mountain, meta) {
+    el.mountainInfo.classList.remove("hidden");
 
-function findMatches(query) {
-    const q = normalize(query);
-    if (q.length < 2) return [];
+    const tabContent = {
+        overview: `
+            <div class="meta-grid">
+                <div class="meta-stat-box">
+                    <span>Duration</span>
+                    <strong>${meta.duration}</strong>
+                </div>
+                <div class="meta-stat-box">
+                    <span>Trail Distance</span>
+                    <strong>~${meta.distanceKm} km</strong>
+                </div>
+            </div>
+            <div class="meta-detail-block">
+                <strong>Primary Jump-off</strong>
+                <p>${meta.jumpOff}</p>
+            </div>
+            <div class="meta-detail-block">
+                <strong>Best Climbing Season</strong>
+                <p>${meta.bestMonths}</p>
+            </div>
+        `,
+        logistics: `
+            <div class="meta-detail-block">
+                <strong>Water Sources</strong>
+                <p>${meta.waterAvailability}</p>
+            </div>
+            <div class="meta-detail-block">
+                <strong>Camp Style</strong>
+                <p>${meta.overnight ? "Multi-day / Overnight camp recommended." : "Standard dayhike itinerary."}</p>
+            </div>
+            ${mountain.approxCoords ? `<p class="info-note">ℹ️ Map pin and waypoints use approximate barangay/range coordinates—verify exact trailhead GPS with your local guide.</p>` : ""}
+        `,
+        permits: `
+            <div class="meta-detail-block">
+                <strong>Permits & Guide Requirements</strong>
+                <p>${meta.permits}</p>
+            </div>
+            <div class="permit-advisory-note">
+                Always register at the barangay or municipal tourism office and secure an accredited local guide prior to entry.
+            </div>
+            ${mountain.restricted ? `<p class="info-note">⚠️ Access to this peak may be restricted or require special security clearance—confirm status before traveling.</p>` : ""}
+        `
+    };
 
-    const tokens = q.split(" ");
-    const difficulty = difficultyFilter.value;
-
-    return mountains
-        .filter(mountain =>
-            (difficulty === "all" || mountain.level === difficulty) &&
-            tokens.every(token => mountain.key.includes(token))
-        )
-        .map(mountain => {
-            const name = normalize(mountain.name);
-            let score = 2;
-            if (name.startsWith(q)) score = 0;
-            else if (name.includes(q)) score = 1;
-            return { mountain, score };
-        })
-        .sort((a, b) => a.score - b.score || a.mountain.name.localeCompare(b.mountain.name))
-        .map(item => item.mountain);
-}
-
-function closeSuggestions() {
-    suggestionBox.classList.add("hidden");
-    suggestionBox.innerHTML = "";
-    suggestionItems = [];
-    activeSuggestion = -1;
-}
-
-function renderSuggestions() {
-    const query = searchInput.value;
-    if (normalize(query).length < 2) {
-        closeSuggestions();
-        return;
-    }
-
-    const results = findMatches(query);
-    suggestionItems = results.slice(0, 8);
-    activeSuggestion = -1;
-    suggestionBox.innerHTML = "";
-
-    if (suggestionItems.length === 0) {
-        suggestionBox.innerHTML =
-            '<p class="suggestion-empty">Not in our list — press Enter to search OpenStreetMap.</p>';
-        suggestionBox.classList.remove("hidden");
-        return;
-    }
-
-    suggestionItems.forEach(mountain => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "suggestion";
-        button.dataset.level = mountain.level;
-        button.innerHTML = `
-            <strong>🏔️ ${escapeHTML(mountain.name)}</strong>
-            <small>📍 ${escapeHTML(mountain.region)}</small>
-        `;
-        button.addEventListener("click", () => selectMountain(mountain));
-        suggestionBox.appendChild(button);
-    });
-
-    if (results.length > suggestionItems.length) {
-        const more = document.createElement("p");
-        more.className = "suggestion-more";
-        more.textContent = `+${results.length - suggestionItems.length} more — keep typing to narrow down.`;
-        suggestionBox.appendChild(more);
-    }
-
-    suggestionBox.classList.remove("hidden");
-}
-
-function moveSuggestion(step) {
-    const buttons = suggestionBox.querySelectorAll(".suggestion");
-    if (buttons.length === 0) return;
-
-    activeSuggestion = (activeSuggestion + step + buttons.length) % buttons.length;
-    buttons.forEach((button, index) => {
-        button.classList.toggle("highlight", index === activeSuggestion);
-    });
-    buttons[activeSuggestion].scrollIntoView({ block: "nearest" });
-}
-
-// ==========================================
-// 1. RICH TABBED MOUNTAIN METADATA CARD
-// ==========================================
-
-function showMountainInfo(mountain) {
-    const meta = mountain.meta;
-    const coords = mountain.coordinates;
-    const summitEle = meta.waypoints[meta.waypoints.length - 1]?.ele;
-
-    infoBox.innerHTML = `
-        <h4>🏔️ ${escapeHTML(mountain.name)}</h4>
-        <p class="mountain-region-sub">📍 ${escapeHTML(mountain.region)}</p>
-
+    el.mountainInfo.innerHTML = `
+        <h4>${mountain.name}</h4>
+        <p class="mountain-region-sub">${mountain.locationStr}</p>
         <div class="info-tags">
-            <span class="difficulty-pill" data-level="${mountain.level}">
-                ${getDifficulty(mountain.level)}
-            </span>
-            <span class="meta-pill">
-                ⛰️ ${mountain.elevation ? escapeHTML(mountain.elevation) : `~${summitEle.toLocaleString()} MASL`}
-            </span>
-            <span class="meta-pill">
-                🥾 ${meta.overnight ? "Overnight" : "Dayhike"}
-            </span>
+            <span class="difficulty-pill" data-level="${mountain.level}">${formatLevelBadge(mountain.level)}</span>
+            ${mountain.elevation ? `<span class="meta-pill">⛰️ ${mountain.elevation}</span>` : ""}
+            <span class="meta-pill">${meta.overnight ? "🏕️ Overnight" : "🥾 Dayhike"}</span>
         </div>
 
         <div class="meta-tabs" role="tablist">
-            <button type="button" class="meta-tab-btn ${activeMetaTab === "overview" ? "active" : ""}" data-tab="overview">
-                Overview
-            </button>
-            <button type="button" class="meta-tab-btn ${activeMetaTab === "logistics" ? "active" : ""}" data-tab="logistics">
-                Trail & Water
-            </button>
-            <button type="button" class="meta-tab-btn ${activeMetaTab === "permits" ? "active" : ""}" data-tab="permits">
-                Permits & Guide
-            </button>
+            <button type="button" class="meta-tab-btn ${activeTab === "overview" ? "active" : ""}" data-tab="overview">Overview</button>
+            <button type="button" class="meta-tab-btn ${activeTab === "logistics" ? "active" : ""}" data-tab="logistics">Logistics</button>
+            <button type="button" class="meta-tab-btn ${activeTab === "permits" ? "active" : ""}" data-tab="permits">Permits</button>
         </div>
 
-        <!-- TAB 1: OVERVIEW -->
-        <div class="meta-tab-panel ${activeMetaTab === "overview" ? "" : "hidden"}" data-panel="overview">
-            <div class="meta-grid">
-                <div class="meta-stat-box">
-                    <span>Est. Duration</span>
-                    <strong>${escapeHTML(meta.duration)}</strong>
-                </div>
-                <div class="meta-stat-box">
-                    <span>Trail Distance</span>
-                    <strong>~${meta.distanceKm} km</strong>
-                </div>
-            </div>
-            <div class="meta-detail-block">
-                <strong>🧭 Coordinates</strong>
-                <p>${formatCoordinates(coords.lat, coords.lon)}</p>
-            </div>
-            <div class="meta-detail-block">
-                <strong>☀️ Best Climbing Window</strong>
-                <p>${escapeHTML(meta.bestMonths)}</p>
-                <div class="meta-tab-panel ${activeMetaTab === "overview" ? "" : "hidden"}" data-panel="overview">
-            <div class="meta-detail-block">
-                <strong>🚐 Jump-Off Point</strong>
-                <p>${escapeHTML(meta.jumpOff)}</p>
-            </div>
-            <div class="meta-grid">
-                <div class="meta-stat-box">
-                    <span>Est. Duration</span>
-                    <strong>${escapeHTML(meta.duration)}</strong>
-                </div>
-                <div class="meta-stat-box">
-                    <span>Trail Distance</span>
-                    <strong>~${meta.distanceKm} km</strong>
-                </div>
-            </div>
-            <div class="meta-detail-block">
-                <strong>🧭 Coordinates</strong>
-                <p>${formatCoordinates(coords.lat, coords.lon)}</p>
-            </div>
-            <div class="meta-detail-block">
-                <strong>☀️ Best Climbing Window</strong>
-                <p>${escapeHTML(meta.bestMonths)}</p>
-            </div>
+        <div class="meta-tab-panel">
+            ${tabContent[activeTab] || tabContent.overview}
         </div>
-            </div>
-        </div>
-
-        <!-- TAB 2: LOGISTICS & WATER -->
-        <div class="meta-tab-panel ${activeMetaTab === "logistics" ? "" : "hidden"}" data-panel="logistics">
-            <div class="meta-detail-block">
-                <strong>🚐 Jump-Off Point</strong>
-                <p>${escapeHTML(meta.jumpOff)}</p>
-            </div>
-            <div class="meta-detail-block">
-                <strong>💧 Water Availability</strong>
-                <p>${escapeHTML(meta.waterAvailability)}</p>
-            </div>
-        </div>
-
-        <!-- TAB 3: PERMITS & GUIDE -->
-        <div class="meta-tab-panel ${activeMetaTab === "permits" ? "" : "hidden"}" data-panel="permits">
-            <div class="meta-detail-block">
-                <strong>📋 Permit & Guide Notes</strong>
-                <p>${escapeHTML(meta.permits)}</p>
-            </div>
-            <p class="permit-advisory-note">
-                Local LGU/DENR permit rules, fees, and trail closures in Mindanao can change seasonally — confirm current entry requirements directly with the municipal tourism office or DENR-PAMB before departing.
-            </p>
-        </div>
-
-        ${mountain.approximate
-            ? `<p class="info-note">Trail route & coordinates reflect the general mountain area.</p>`
-            : ""}
     `;
-
-    infoBox.querySelectorAll(".meta-tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            activeMetaTab = btn.dataset.tab;
-            showMountainInfo(mountain);
-        });
-    });
-
-    infoBox.classList.remove("hidden");
 }
 
 // ==========================================
-// 2. LEAFLET MAP + TRAIL PATH + ELEVATION PROFILE
+// SEARCH & AUTOCOMPLETE SUGGESTIONS
 // ==========================================
 
-function initializeMap() {
-    if (typeof L === "undefined") {
-        showStatus("Leaflet could not load. Check your internet connection.", true);
+function getFilteredMountains() {
+    const diff = el.difficultyFilter.value;
+    const q = normalize(el.searchInput.value);
+    return MOUNTAINS.filter(m => {
+        const matchesDiff = diff === "all" || m.level === diff;
+        if (!matchesDiff) return false;
+        if (!q) return true;
+        return normalize(m.name).includes(q) || normalize(m.locationStr).includes(q);
+    });
+}
+
+function renderSuggestions() {
+    highlightedIndex = -1;
+    const q = el.searchInput.value.trim();
+    if (!q) {
+        el.suggestions.classList.add("hidden");
         return;
     }
 
-    map = L.map("map").setView([7.8, 124.8], 7);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
-
-    trailLayerGroup = L.layerGroup().addTo(map);
-}
-
-function renderTrailAndElevation(mountain) {
-    if (!map || !trailLayerGroup) return;
-
-    trailLayerGroup.clearLayers();
-    if (activeMarker) {
-        map.removeLayer(activeMarker);
-        activeMarker = null;
-    }
-
-    const waypoints = mountain.meta.waypoints;
-    const latLngs = waypoints.map(pt => [pt.lat, pt.lon]);
-
-    const polyline = L.polyline(latLngs, {
-        color: "#d97706",
-        weight: 4,
-        opacity: 0.9,
-        dashArray: "6, 6"
-    });
-
-    const startPt = waypoints[0];
-    const startMarker = L.circleMarker([startPt.lat, startPt.lon], {
-        radius: 6,
-        color: "#294b32",
-        fillColor: "#527b59",
-        fillOpacity: 1,
-        weight: 2
-    }).bindPopup(`<strong>🚩 ${escapeHTML(startPt.label || "Jump-off")}</strong><br>${startPt.ele} MASL`);
-
-    const endPt = waypoints[waypoints.length - 1];
-    activeMarker = L.marker([endPt.lat, endPt.lon]).bindPopup(`
-        <div class="popup-title">🏔️ ${escapeHTML(mountain.name)}</div>
-        <div class="popup-sub">${escapeHTML(mountain.region)}</div>
-        <div class="popup-sub">${getDifficulty(mountain.level)} · ${endPt.ele.toLocaleString()} MASL</div>
-    `);
-
-    if (trailVisible) {
-        polyline.addTo(trailLayerGroup);
-        startMarker.addTo(trailLayerGroup);
-    }
-    activeMarker.addTo(map);
-    activeMarker.openPopup();
-
-    document.getElementById("toggleTrailBtn").classList.remove("hidden");
-
-    if (trailVisible && latLngs.length > 1) {
-        map.fitBounds(polyline.getBounds(), { padding: [45, 45], maxZoom: 13 });
-    } else {
-        map.flyTo([endPt.lat, endPt.lon], 12, { duration: 1 });
-    }
-
-    renderElevationChart(mountain, waypoints);
-}
-
-function renderElevationChart(mountain, waypoints) {
-    const panel = document.getElementById("elevationPanel");
-    const chartWrap = document.getElementById("elevationChartWrap");
-    const statsBox = document.getElementById("elevationStats");
-    const titleEl = document.getElementById("elevationTitle");
-    const subEl = document.getElementById("elevationSubtitle");
-
-    if (!waypoints || waypoints.length < 2) {
-        panel.classList.add("hidden");
+    const allMatches = getFilteredMountains();
+    if (!allMatches.length) {
+        el.suggestions.innerHTML = `<div class="suggestion-empty">No matching Mindanao peaks found.</div>`;
+        el.suggestions.classList.remove("hidden");
         return;
     }
 
-    const elevations = waypoints.map(w => w.ele);
-    const minEle = Math.min(...elevations);
-    const maxEle = Math.max(...elevations);
-    const totalGain = elevations.reduce((acc, ele, idx) => {
-        if (idx === 0) return 0;
-        const diff = ele - elevations[idx - 1];
-        return acc + (diff > 0 ? diff : 0);
-    }, 0);
+    const visible = allMatches.slice(0, 8);
+    const extraCount = allMatches.length - visible.length;
 
-    titleEl.textContent = `📈 Elevation Profile — ${mountain.name}`;
-    subEl.textContent = "Jump-off to Summit route profile";
-    statsBox.innerHTML = `
-        <span>Base: <strong>${minEle.toLocaleString()}m</strong></span>
-        <span>Peak: <strong>${maxEle.toLocaleString()}m</strong></span>
-        <span>Gain: <strong>+${totalGain.toLocaleString()}m</strong></span>
-    `;
+    el.suggestions.innerHTML =
+        visible.map((m, idx) => `
+            <button type="button" class="suggestion" data-id="${m.id}" data-idx="${idx}">
+                <strong>${m.name}</strong>
+                <small>${m.locationStr} · ${formatLevelBadge(m.level)}</small>
+            </button>
+        `).join("") +
+        (extraCount > 0 ? `<div class="suggestion-more">+ ${extraCount} more matching peaks — refine your search</div>` : "");
 
-    const width = 620;
-    const height = 135;
-    const padL = 42;
-    const padR = 18;
-    const padT = 18;
-    const padB = 26;
-    const plotW = width - padL - padR;
-    const plotH = height - padT - padB;
-    const spanEle = Math.max(maxEle - minEle, 50);
+    el.suggestions.classList.remove("hidden");
+}
 
-    const coords = waypoints.map((pt, i) => {
-        const x = padL + (i / (waypoints.length - 1)) * plotW;
-        const y = padT + plotH - ((pt.ele - minEle) / spanEle) * plotH;
-        return { x, y, pt };
+function updateSuggestionHighlight(items) {
+    items.forEach((item, idx) => {
+        item.classList.toggle("highlight", idx === highlightedIndex);
     });
-
-    const linePoints = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
-    const areaPoints = `${padL},${padT + plotH} ${linePoints} ${padL + plotW},${padT + plotH}`;
-
-    const dotsSVG = coords.map((c, idx) => {
-        const showLabel = idx === 0 || idx === coords.length - 1 || coords.length <= 6;
-        return `
-            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#294b32" stroke="#ffffff" stroke-width="1.5">
-                <title>${escapeHTML(c.pt.label || `Point ${idx + 1}`)}: ${Math.round(c.pt.ele)} MASL</title>
-            </circle>
-            ${showLabel ? `
-                <text x="${c.x.toFixed(1)}" y="${height - 7}" font-size="9" fill="#788477" text-anchor="${idx === 0 ? "start" : idx === coords.length - 1 ? "end" : "middle"}">
-                    ${escapeHTML((c.pt.label || "").slice(0, 14))}
-                </text>
-            ` : ""}
-        `;
-    }).join("");
-
-    chartWrap.innerHTML = `
-        <svg viewBox="0 0 ${width} ${height}" class="elevation-svg" role="img" aria-label="Trail elevation chart">
-            <defs>
-                <linearGradient id="eleGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#527b59" stop-opacity="0.45"/>
-                    <stop offset="100%" stop-color="#527b59" stop-opacity="0.05"/>
-                </linearGradient>
-            </defs>
-            <line x1="${padL}" y1="${padT}" x2="${padL + plotW}" y2="${padT}" stroke="#e1e8dc" stroke-dasharray="3,3"/>
-            <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#cfdccf"/>
-            <text x="${padL - 6}" y="${padT + 4}" font-size="9" fill="#788477" text-anchor="end">${maxEle}m</text>
-            <text x="${padL - 6}" y="${padT + plotH}" font-size="9" fill="#788477" text-anchor="end">${minEle}m</text>
-            <polygon points="${areaPoints}" fill="url(#eleGrad)"/>
-            <polyline points="${linePoints}" fill="none" stroke="#294b32" stroke-width="2.5" stroke-linejoin="round"/>
-            ${dotsSVG}
-        </svg>
-    `;
-
-    panel.classList.remove("hidden");
 }
-
-// ==========================================
-// 3. DYNAMIC PACKING CHECKLIST
-// ==========================================
-
-function generatePackingList(mountain, weather) {
-    const meta = mountain.meta;
-    const isMajor = mountain.level === "major";
-    const isIntermediate = mountain.level === "intermediate";
-    const isOvernight = meta.overnight;
-
-    const temp = weather?.temp ?? null;
-    const isCold = temp !== null ? temp <= 15 : (isMajor || mountain.elevation?.includes("2,"));
-    const isHot = temp !== null ? temp >= 31 : mountain.level === "easy";
-    const isRainy = weather?.rainLikely ?? false;
-    const isWindy = weather?.windy ?? false;
-
-    const groups = [
-        {
-            title: "💧 Hydration & Trail Nutrition",
-            items: [
-                { id: "water", label: isMajor || isIntermediate ? "2.5L – 3L drinking water + electrolytes" : "1.5L – 2L drinking water" },
-                { id: "filter", label: "Water filter or purification tablets", tag: isOvernight ? "Essential" : null },
-                { id: "trailfood", label: "High-energy trail snacks (nuts, jelly, chocolate)" },
-                { id: "packedmeal", label: isOvernight ? "2–3 camp meals + stove/cookset" : "Packed trail lunch" }
-            ]
-        },
-        {
-            title: "🧥 Clothing & Weather Protection",
-            items: [
-                { id: "dri-fit", label: "Moisture-wicking trekking shirt & hiking pants/shorts" },
-                { id: "rain-gear", label: "Packable rain jacket / poncho & pack cover", tag: isRainy ? "Rain Forecast" : "Mindanao Weather" },
-                ...(isCold ? [
-                    { id: "fleece", label: "Insulated fleece / down jacket & thermal layer", tag: temp !== null ? `${Math.round(temp)}°C Summit` : "Cold Peak" },
-                    { id: "beanie", label: "Bonnet / beanie & lightweight gloves", tag: "Cold Protection" }
-                ] : []),
-                ...(isWindy ? [
-                    { id: "windbreaker", label: "Windproof outer shell for exposed ridges", tag: "High Wind" }
-                ] : []),
-                ...(isHot ? [
-                    { id: "sun-gear", label: "Sun hat, UV sunglasses & SPF 50+ sunscreen", tag: "Heat/UV" }
-                ] : []),
-                { id: "extra-socks", label: "Extra trekking socks + dry clothes in dry bag" }
-            ]
-        },
-        {
-            title: "🧭 Navigation, Safety & Camp",
-            items: [
-                { id: "headlamp", label: "Headlamp with spare batteries (mandatory even on dayhikes)" },
-                { id: "firstaid", label: "Personal first-aid kit, blister plasters & emergency whistle" },
-                { id: "permits-id", label: "Valid ID, DENR/LGU permit copy & emergency cash" },
-                { id: "gpx-phone", label: "Fully charged phone, offline trail map & power bank" },
-                ...(isMajor || isIntermediate ? [
-                    { id: "poles", label: "Trekking poles & gaiters (for muddy/steep mossy trails)", tag: "Technical Trail" }
-                ] : []),
-                ...(isOvernight ? [
-                    { id: "camp-shelter", label: "4-season/wind-rated tent, sleeping bag (5°C) & sleeping pad", tag: "Overnight" }
-                ] : []),
-                { id: "trashbag", label: "Leave No Trace garbage zip-bag" }
-            ]
-        }
-    ];
-
-    return { groups, flags: { isCold, isRainy, isWindy, isHot, isOvernight } };
-}
-
-function renderPackingChecklist() {
-    const grid = document.getElementById("checklistGrid");
-    const badgesEl = document.getElementById("checklistBadges");
-    const subtitleEl = document.getElementById("checklistSubtitle");
-
-    if (!selectedMountain) return;
-
-    const { groups, flags } = generatePackingList(selectedMountain, latestWeatherSummary);
-
-    subtitleEl.textContent = `Customized gear list for ${selectedMountain.name} (${getDifficulty(selectedMountain.level)})`;
-
-    const badges = [
-        `🏔️ ${selectedMountain.name}`,
-        flags.isOvernight ? "⛺ Overnight / Multi-Day" : "☀️ Dayhike",
-        flags.isCold ? "🥶 Cold-Weather Layering" : null,
-        flags.isRainy ? "🌧️ Rain Gear Priority" : null,
-        flags.isWindy ? "💨 Wind Protection" : null,
-        flags.isHot ? "🧴 Heat & Sun Prep" : null
-    ].filter(Boolean);
-
-    badgesEl.innerHTML = badges
-        .map((b, idx) => `<span class="badge ${idx > 1 ? "weather-alert" : ""}">${escapeHTML(b)}</span>`)
-        .join("");
-
-    let totalItems = 0;
-    grid.innerHTML = groups.map(group => {
-        const itemsHTML = group.items.map(item => {
-            totalItems++;
-            const uniqueKey = `${selectedMountain.name}::${item.id}`;
-            const isChecked = checkedGearSet.has(uniqueKey);
-            return `
-                <label class="gear-item ${isChecked ? "checked" : ""}">
-                    <input type="checkbox" data-gear-key="${escapeHTML(uniqueKey)}" ${isChecked ? "checked" : ""}>
-                    <span>
-                        ${escapeHTML(item.label)}
-                        ${item.tag ? `<em class="gear-tag">${escapeHTML(item.tag)}</em>` : ""}
-                    </span>
-                </label>
-            `;
-        }).join("");
-
-        return `
-            <div class="gear-group">
-                <h4>${escapeHTML(group.title)}</h4>
-                ${itemsHTML}
-            </div>
-        `;
-    }).join("");
-
-    grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener("change", () => {
-            const key = cb.dataset.gearKey;
-            if (cb.checked) checkedGearSet.add(key);
-            else checkedGearSet.delete(key);
-            cb.closest(".gear-item").classList.toggle("checked", cb.checked);
-            updateChecklistProgress(totalItems);
-        });
-    });
-
-    updateChecklistProgress(totalItems);
-}
-
-function updateChecklistProgress(totalItems) {
-    if (!selectedMountain) return;
-    const prefix = `${selectedMountain.name}::`;
-    const packedCount = Array.from(checkedGearSet).filter(k => k.startsWith(prefix)).length;
-    const pct = totalItems > 0 ? Math.round((packedCount / totalItems) * 100) : 0;
-
-    document.getElementById("checklistProgressText").textContent = `${packedCount} / ${totalItems} packed`;
-    document.getElementById("checklistProgressFill").style.width = `${pct}%`;
-}
-
-// ==========================================
-// SELECT MOUNTAIN
-// ==========================================
 
 function selectMountain(mountain) {
     selectedMountain = mountain;
-    latestWeatherSummary = null;
-    searchInput.value = mountain.name;
-    closeSuggestions();
+    activeTab = "overview";
+    const meta = buildMountainMetadata(mountain);
 
-    document.getElementById("weatherLocation").textContent = mountain.name;
-    document.getElementById("weatherRegion").textContent = mountain.region;
+    el.suggestions.classList.add("hidden");
+    el.searchInput.value = mountain.name;
+    el.searchStatus.classList.remove("error");
+    el.searchStatus.textContent = `Showing ${mountain.name} (${formatLevelBadge(mountain.level)}).`;
 
-    showMountainInfo(mountain);
-    renderTrailAndElevation(mountain);
-    renderPackingChecklist();
+    renderMountainInfo(mountain, meta);
+    renderMapForMountain(mountain, meta);
+    renderElevationProfile(mountain, meta);
+    renderChecklist();
 
-    showStatus("Location found: " + mountain.name);
-    loadWeather(mountain);
+    el.weatherLocation.textContent = mountain.name;
+    el.weatherRegion.textContent = mountain.locationStr;
+
+    const key = el.apiKeyInput.value.trim() || localStorage.getItem(STORAGE_KEYS.API_KEY);
+    if (key) {
+        fetchWeather(mountain, key);
+    } else {
+        el.weatherLoading.classList.remove("hidden");
+        el.weatherData.classList.add("hidden");
+        el.weatherLoading.textContent = "Enter an OpenWeather API key below to load live weather and suitability.";
+    }
+}
+
+function runSearch() {
+    const matches = getFilteredMountains();
+    if (!matches.length) {
+        el.searchStatus.classList.add("error");
+        el.searchStatus.textContent = "No mountains matched your search and difficulty filter.";
+        return;
+    }
+    selectMountain(matches[0]);
 }
 
 // ==========================================
-// OPENSTREETMAP FALLBACK SEARCH
+// OPENWEATHER & HIKING SUITABILITY
 // ==========================================
 
-const MINDANAO_BOUNDS = { south: 4, north: 10.8, west: 119, east: 128.8 };
-
-async function searchOpenStreetMap(query) {
-    const url =
-        "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=10&countrycodes=ph&q=" +
-        encodeURIComponent(query + ", Mindanao");
-
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Location search failed. Please try again.");
-
-    const results = await response.json();
-    const inMindanao = results.filter(place =>
-        Number(place.lat) >= MINDANAO_BOUNDS.south &&
-        Number(place.lat) <= MINDANAO_BOUNDS.north &&
-        Number(place.lon) >= MINDANAO_BOUNDS.west &&
-        Number(place.lon) <= MINDANAO_BOUNDS.east
-    );
-
-    return inMindanao.find(place => ["peak", "volcano", "mountain"].includes(place.type)) || inMindanao[0];
+function getWeatherEmoji(condition = "") {
+    const c = condition.toLowerCase();
+    if (c.includes("thunder")) return "⛈️";
+    if (c.includes("rain") || c.includes("drizzle")) return "🌧️";
+    if (c.includes("cloud")) return "⛅";
+    if (c.includes("clear")) return "☀️";
+    return "🌤️";
 }
 
-async function searchOnline(query) {
-    showStatus("Searching OpenStreetMap for this Mindanao location...");
-    try {
-        const result = await searchOpenStreetMap(query);
-        if (!result) throw new Error("No matching Mindanao location was found.");
-
-        const addressParts = (result.display_name || "").split(",").map(part => part.trim());
-        const customMountain = {
-            name: result.name || query,
-            region: addressParts.slice(1, 3).join(", ") || "Mindanao",
-            elevation: null,
-            note: null,
-            level: "unrated",
-            coordinates: { lat: Number(result.lat), lon: Number(result.lon) },
-            approximate: false
-        };
-        customMountain.meta = buildMountainMetadata(customMountain);
-
-        selectMountain(customMountain);
-        showStatus("Found on OpenStreetMap: " + customMountain.name);
-    } catch (error) {
-        showStatus(error.message, true);
-    }
-}
-
-function searchMountain() {
-    const query = searchInput.value.trim();
-    if (normalize(query).length < 2) {
-        showStatus("Enter at least two characters.", true);
-        return;
-    }
-
-    if (activeSuggestion >= 0 && suggestionItems[activeSuggestion]) {
-        selectMountain(suggestionItems[activeSuggestion]);
-        return;
-    }
-
-    const results = findMatches(query);
-    if (results.length > 0) {
-        selectMountain(results[0]);
-        if (results.length > 1) {
-            showStatus(`Showing the best match for "${query}" (${results.length - 1} other result(s)).`);
-        }
-        return;
-    }
-
-    searchOnline(query);
-}
-
-// ==========================================
-// WEATHER & SUITABILITY
-// ==========================================
-
-function showWeatherMessage(message) {
-    const loading = document.getElementById("weatherLoading");
-    loading.textContent = message;
-    loading.classList.remove("hidden");
-    document.getElementById("weatherData").classList.add("hidden");
-    document.getElementById("forecastList").innerHTML = `<p class="forecast-empty">${escapeHTML(message)}</p>`;
-}
-
-function getWeatherIcon(code) {
-    if (!code) return "☁️";
-    if (code.startsWith("01")) return "☀️";
-    if (code.startsWith("02")) return "🌤️";
-    if (code.startsWith("03") || code.startsWith("04")) return "☁️";
-    if (code.startsWith("09")) return "🌧️";
-    if (code.startsWith("10")) return "🌦️";
-    if (code.startsWith("11")) return "⛈️";
-    if (code.startsWith("13")) return "❄️";
-    if (code.startsWith("50")) return "🌫️";
-    return "☁️";
-}
-
-async function loadWeather(mountain) {
-    const apiKey = document.getElementById("apiKey").value.trim();
-    const requestId = ++weatherRequest;
-
-    if (!mountain.coordinates) {
-        showWeatherMessage("Select a mountain with a confirmed location first.");
-        return;
-    }
-
-    if (!apiKey) {
-        showWeatherMessage("Mountain located! Enter your OpenWeather API key below to see live weather.");
-        return;
-    }
-
-    showWeatherMessage("Loading current weather and forecast...");
-    const { lat, lon } = mountain.coordinates;
-    const key = encodeURIComponent(apiKey);
-
-    const currentURL = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${key}&units=metric`;
-    const forecastURL = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${key}&units=metric`;
+async function fetchWeather(mountain, apiKey) {
+    el.weatherLoading.classList.remove("hidden");
+    el.weatherLoading.textContent = `Fetching forecast for ${mountain.name}...`;
+    el.weatherData.classList.add("hidden");
 
     try {
-        const [currentResponse, forecastResponse] = await Promise.all([
-            fetch(currentURL),
-            fetch(forecastURL)
+        const baseUrl = "https://api.openweathermap.org/data/2.5";
+        const [curRes, fcRes] = await Promise.all([
+            fetch(`${baseUrl}/weather?lat=${mountain.lat}&lon=${mountain.lon}&units=metric&appid=${encodeURIComponent(apiKey)}`),
+            fetch(`${baseUrl}/forecast?lat=${mountain.lat}&lon=${mountain.lon}&units=metric&appid=${encodeURIComponent(apiKey)}`)
         ]);
 
-        if (requestId !== weatherRequest) return;
-
-        if (currentResponse.status === 401 || forecastResponse.status === 401) {
-            throw new Error("Invalid API key. Please check your OpenWeather key.");
-        }
-        if (!currentResponse.ok || !forecastResponse.ok) {
-            throw new Error("Weather service is unavailable. Check your connection and try again.");
+        if (!curRes.ok || !fcRes.ok) {
+            throw new Error("Weather request failed. Check your OpenWeather API key.");
         }
 
-        const currentData = await currentResponse.json();
-        const forecastData = await forecastResponse.json();
+        const cur = await curRes.json();
+        const fc = await fcRes.json();
 
-        if (requestId !== weatherRequest) return;
-
-        checkHikingSuitability(currentData, forecastData);
-        displayCurrentWeather(currentData);
-        displayForecast(forecastData.list);
-
-        const next12Hours = (forecastData.list || []).slice(0, 4);
-        latestWeatherSummary = {
-            temp: currentData.main?.temp ?? null,
-            windy: ((currentData.wind?.speed || 0) * 3.6) >= 28,
-            rainLikely:
-                (currentData.weather?.[0]?.id >= 200 && currentData.weather?.[0]?.id < 600) ||
-                next12Hours.some(item => (item.pop || 0) >= 0.45 || (item.rain?.["3h"] || 0) > 0)
+        currentWeather = {
+            temp: Math.round(cur.main.temp),
+            feelsLike: Math.round(cur.main.feels_like),
+            humidity: cur.main.humidity,
+            windKmh: Math.round((cur.wind.speed || 0) * 3.6),
+            visibilityKm: ((cur.visibility || 10000) / 1000).toFixed(1),
+            description: cur.weather?.[0]?.description || "Clear",
+            mainCondition: (cur.weather?.[0]?.main || "").toLowerCase(),
+            rainProb: Math.round(((fc.list?.[0]?.pop) || 0) * 100)
         };
-        renderPackingChecklist();
 
-    } catch (error) {
-        if (requestId !== weatherRequest) return;
-        showWeatherMessage(error.message);
+        el.temperature.textContent = currentWeather.temp;
+        el.weatherDescription.textContent = currentWeather.description.replace(/\b\w/g, c => c.toUpperCase());
+        el.feelsLike.textContent = `Feels like ${currentWeather.feelsLike}°C`;
+        el.humidity.textContent = `${currentWeather.humidity}%`;
+        el.wind.textContent = `${currentWeather.windKmh} km/h`;
+        el.visibility.textContent = `${currentWeather.visibilityKm} km`;
+        el.weatherUpdated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+
+        el.weatherLoading.classList.add("hidden");
+        el.weatherData.classList.remove("hidden");
+
+        renderForecast(fc.list || []);
+        evaluateSuitability(currentWeather);
+        renderChecklist();
+    } catch (err) {
+        el.weatherLoading.classList.remove("hidden");
+        el.weatherData.classList.add("hidden");
+        el.weatherLoading.textContent = err.message || "Unable to load weather data.";
+        el.hikingStatus.textContent = "Weather Unavailable";
+        el.hikingReason.textContent = "Verify your API key or try again later.";
     }
 }
 
-function displayCurrentWeather(data) {
-    document.getElementById("weatherLoading").classList.add("hidden");
-    document.getElementById("weatherData").classList.remove("hidden");
+function renderForecast(list) {
+    const byDay = new Map();
+    for (const item of list) {
+        const dayKey = item.dt_txt.split(" ")[0];
+        if (!byDay.has(dayKey) || item.dt_txt.includes("12:00:00")) {
+            byDay.set(dayKey, item);
+        }
+    }
+    const days = Array.from(byDay.values()).slice(0, 5);
+    if (!days.length) {
+        el.forecastList.innerHTML = `<p class="forecast-empty">No forecast slots available.</p>`;
+        return;
+    }
 
-    document.getElementById("temperature").textContent = Math.round(data.main.temp);
-    document.getElementById("feelsLike").textContent = "Feels like " + Math.round(data.main.feels_like) + "°C";
-    document.getElementById("humidity").textContent = data.main.humidity + "%";
-    document.getElementById("wind").textContent = (data.wind.speed * 3.6).toFixed(1) + " km/h";
-    document.getElementById("visibility").textContent =
-        data.visibility != null ? (data.visibility / 1000).toFixed(1) + " km" : "N/A";
-    document.getElementById("weatherLocation").textContent = selectedMountain.name;
-    document.getElementById("weatherUpdated").textContent = "Updated: " + new Date().toLocaleTimeString();
-    document.getElementById("weatherDescription").textContent =
-        getWeatherIcon(data.weather[0].icon) + " " + data.weather[0].description;
+    el.forecastList.innerHTML = days.map(d => {
+        const dateLabel = new Date(d.dt * 1000).toLocaleDateString([], { weekday: "short", day: "numeric" });
+        const desc = d.weather?.[0]?.main || "Clear";
+        const temp = Math.round(d.main.temp);
+        const pop = Math.round((d.pop || 0) * 100);
+        return `
+            <div class="forecast-day">
+                <span>${dateLabel}</span>
+                <div class="icon">${getWeatherEmoji(desc)}</div>
+                <strong>${temp}°C</strong>
+                <small>🌧 ${pop}%</small>
+            </div>
+        `;
+    }).join("");
 }
 
-function displayForecast(list) {
-    const forecastContainer = document.getElementById("forecastList");
-    forecastContainer.innerHTML = "";
-    const dailyForecast = new Map();
+function evaluateSuitability(w) {
+    const stormy = ["thunderstorm", "squall", "tornado"].includes(w.mainCondition);
+    const rainy = ["rain", "drizzle"].includes(w.mainCondition) || w.rainProb >= 70;
+    const windy = w.windKmh >= 40;
 
-    list.forEach(item => {
-        const date = new Date(item.dt * 1000);
-        const dateKey = date.toLocaleDateString("en-CA");
-        const distanceFromNoon = Math.abs(date.getHours() - 12);
-        const existing = dailyForecast.get(dateKey);
+    if (stormy || windy) {
+        el.hikingStatus.style.color = "#bd4545";
+        el.hikingStatus.textContent = "Not Recommended";
+        el.hikingReason.textContent = stormy
+            ? "Thunderstorms or severe weather detected—avoid exposed ridges and summits."
+            : `High winds (${w.windKmh} km/h) increase exposure risk on ridges and camps.`;
+    } else if (rainy || w.rainProb >= 45 || w.windKmh >= 25) {
+        el.hikingStatus.style.color = "#a86b15";
+        el.hikingStatus.textContent = "Use Caution";
+        el.hikingReason.textContent = `Moderate rain chance (${w.rainProb}%) or breeze (${w.windKmh} km/h)—pack rain gear and watch for slick trails.`;
+    } else {
+        el.hikingStatus.style.color = "#294b32";
+        el.hikingStatus.textContent = "Favorable Conditions";
+        el.hikingReason.textContent = `${w.temp}°C, ${w.windKmh} km/h wind, and ${w.rainProb}% rain probability look good for trekking.`;
+    }
+}
 
-        if (!existing || distanceFromNoon < existing.distance) {
-            dailyForecast.set(dateKey, { item, distance: distanceFromNoon });
+// ==========================================
+// DYNAMIC PACKING CHECKLIST
+// ==========================================
+
+function buildChecklistItems(mountain, meta, weather) {
+    const items = [
+        { id: "water", cat: "Hydration & Nutrition", label: meta.overnight ? "3L+ water capacity + filter/purifier" : "2L water + electrolyte packets" },
+        { id: "food", cat: "Hydration & Nutrition", label: meta.overnight ? "Trail meals, high-calorie snacks & camp stove/fuel" : "Trail snacks, lunch & energy bars" },
+        { id: "shoes", cat: "Footwear & Apparel", label: "Broken-in trail shoes/boots with good grip + moisture-wicking socks" },
+        { id: "headlamp", cat: "Navigation & Safety", label: "Headlamp or flashlight + spare batteries" },
+        { id: "firstaid", cat: "Navigation & Safety", label: "Personal first-aid kit, blister care, medicated balm & ID/permit copies" },
+        { id: "trash", cat: "Leave No Trace", label: "Resealable trash bag (pack out all waste & biodegradable items)" }
+    ];
+
+    if (mountain.level === "major" || mountain.level === "intermediate" || meta.overnight) {
+        items.push({ id: "layers", cat: "Footwear & Apparel", label: "Thermal/fleece mid-layer & windbreaker for high-elevation chill" });
+    }
+    if (meta.overnight) {
+        items.push(
+            { id: "shelter", cat: "Overnight Camp", label: "Tent/hammock, rainfly, sleeping bag & insulated sleeping pad" },
+            { id: "camp-light", cat: "Overnight Camp", label: "Camp slippers & power bank for multi-day navigation" }
+        );
+    }
+    if (weather && (weather.rainProb >= 40 || ["rain", "drizzle", "thunderstorm"].includes(weather.mainCondition))) {
+        items.push(
+            { id: "rain-shell", cat: "Weather-Smart Gear", label: "Waterproof rain jacket/poncho & dry bag for electronics/clothes", weatherTag: "Rain Alert" },
+            { id: "pack-cover", cat: "Weather-Smart Gear", label: "Backpack rain cover", weatherTag: "Rain Alert" }
+        );
+    }
+    if (!weather || weather.temp >= 27) {
+        items.push({ id: "sun-gear", cat: "Weather-Smart Gear", label: "Sun hat, sunglasses & sunscreen for exposed stretches", weatherTag: weather ? "Warm" : null });
+    }
+    if (mountain.level === "major") {
+        items.push({ id: "poles", cat: "Navigation & Safety", label: "Trekking poles for steep ascents and descents" });
+    }
+
+    return items;
+}
+
+function renderChecklist() {
+    if (!selectedMountain) {
+        el.checklistGrid.innerHTML = `<p class="checklist-placeholder">Select any mountain in the explorer to generate a customized gear checklist.</p>`;
+        el.checklistProgressText.textContent = "0 / 0 packed";
+        el.checklistProgressFill.style.width = "0%";
+        return;
+    }
+
+    const meta = buildMountainMetadata(selectedMountain);
+    const items = buildChecklistItems(selectedMountain, meta, currentWeather);
+    const isRainy = currentWeather && (currentWeather.rainProb >= 40 || ["rain", "drizzle", "thunderstorm"].includes(currentWeather.mainCondition));
+
+    el.checklistSubtitle.textContent = `Tailored for ${selectedMountain.name} (${formatLevelBadge(selectedMountain.level)}) · ${meta.duration}.`;
+    el.checklistBadges.innerHTML = `
+        <span class="badge">⛰️ ${selectedMountain.name}</span>
+        <span class="badge">${meta.overnight ? "🏕️ Overnight Ready" : "☀️ Dayhike Setup"}</span>
+        ${currentWeather ? `<span class="badge ${isRainy ? "weather-alert" : ""}">🌡️ ${currentWeather.temp}°C · 🌧 ${currentWeather.rainProb}%</span>` : ""}
+    `;
+
+    const grouped = new Map();
+    for (const item of items) {
+        if (!grouped.has(item.cat)) grouped.set(item.cat, []);
+        grouped.get(item.cat).push(item);
+    }
+
+    el.checklistGrid.innerHTML = Array.from(grouped.entries()).map(([cat, catItems]) => `
+        <div class="gear-group">
+            <h4>${cat}</h4>
+            ${catItems.map(it => {
+                const isChecked = checkedIds.has(it.id);
+                return `
+                    <label class="gear-item ${isChecked ? "checked" : ""}">
+                        <input type="checkbox" data-id="${it.id}" ${isChecked ? "checked" : ""}>
+                        <span>
+                            ${it.label}
+                            ${it.weatherTag ? `<span class="gear-tag">${it.weatherTag}</span>` : ""}
+                        </span>
+                    </label>
+                `;
+            }).join("")}
+        </div>
+    `).join("");
+
+    updateChecklistProgress(items);
+}
+
+function updateChecklistProgress(items) {
+    const total = items.length;
+    const done = items.filter(i => checkedIds.has(i.id)).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    el.checklistProgressText.textContent = `${done} / ${total} packed`;
+    el.checklistProgressFill.style.width = `${pct}%`;
+}
+
+// ==========================================
+// EVENT LISTENERS & INIT
+// ==========================================
+
+function bindEvents() {
+    el.searchInput.addEventListener("input", renderSuggestions);
+
+    el.searchInput.addEventListener("keydown", e => {
+        const items = Array.from(el.suggestions.querySelectorAll(".suggestion"));
+        if (e.key === "ArrowDown" && items.length) {
+            e.preventDefault();
+            highlightedIndex = (highlightedIndex + 1) % items.length;
+            updateSuggestionHighlight(items);
+        } else if (e.key === "ArrowUp" && items.length) {
+            e.preventDefault();
+            highlightedIndex = (highlightedIndex - 1 + items.length) % items.length;
+            updateSuggestionHighlight(items);
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (highlightedIndex >= 0 && items[highlightedIndex]) {
+                const found = MOUNTAINS.find(m => m.id === items[highlightedIndex].dataset.id);
+                if (found) selectMountain(found);
+            } else {
+                runSearch();
+            }
+        } else if (e.key === "Escape") {
+            el.suggestions.classList.add("hidden");
         }
     });
 
-    const days = Array.from(dailyForecast.values()).slice(0, 5);
+    el.searchButton.addEventListener("click", runSearch);
 
-    days.forEach(({ item }) => {
-        const date = new Date(item.dt * 1000);
-        const card = document.createElement("div");
-        card.className = "forecast-day";
-        card.innerHTML = `
-            <span>${date.toLocaleDateString("en-US", { weekday: "short" })}</span>
-            <span class="icon">${getWeatherIcon(item.weather[0].icon)}</span>
-            <strong>${Math.round(item.main.temp)}°C</strong>
-            <small>${escapeHTML(item.weather[0].description)}</small>
-        `;
-        forecastContainer.appendChild(card);
+    el.difficultyFilter.addEventListener("change", () => {
+        renderSuggestions();
+        const count = getFilteredMountains().length;
+        el.searchStatus.classList.remove("error");
+        el.searchStatus.textContent = `${count} mountain${count === 1 ? "" : "s"} in selected difficulty filter.`;
     });
 
-    if (days.length === 0) {
-        forecastContainer.innerHTML = "<p>No forecast data available.</p>";
-    }
-}
-
-function connectWeather() {
-    const apiKey = document.getElementById("apiKey").value.trim();
-    if (apiKey.length < 10) {
-        showWeatherMessage("Please enter a valid-looking OpenWeather API key.");
-        return;
-    }
-    if (!selectedMountain) {
-        showWeatherMessage("Please select a mountain first.");
-        return;
-    }
-    loadWeather(selectedMountain);
-}
-
-function checkHikingSuitability(current, forecast) {
-    const weatherId = current.weather?.[0]?.id || 800;
-    const windSpeed = (current.wind?.speed || 0) * 3.6;
-    const visibility = current.visibility ?? 10000;
-    const feelsLike = current.main?.feels_like ?? 0;
-    const next12Hours = (forecast.list || []).slice(0, 4);
-
-    const hasThunderstorm =
-        (weatherId >= 200 && weatherId < 300) ||
-        next12Hours.some(item => item.weather?.some(w => w.id >= 200 && w.id < 300));
-    const heavyRain = next12Hours.some(item => (item.rain?.["3h"] || 0) >= 7.5);
-    const highRainChance = next12Hours.some(item => (item.pop || 0) >= 0.70);
-    const strongWind = windSpeed >= 40;
-    const veryPoorVisibility = visibility < 1000;
-    const poorVisibility = visibility < 3000;
-    const extremeHeat = feelsLike >= 38;
-
-    let status = "Suitable for Hiking";
-    let reason = "Weather conditions appear generally favorable. Stay prepared for sudden changes.";
-    let color = "#16834a";
-    let icon = "🟢";
-
-    if (hasThunderstorm || heavyRain || strongWind || veryPoorVisibility) {
-        status = "Not Suitable for Hiking";
-        color = "#dc2626";
-        icon = "🔴";
-
-        if (hasThunderstorm) reason = "Thunderstorm conditions are detected or forecast. Postpone your hike.";
-        else if (heavyRain) reason = "Heavy rainfall is forecast. Wet trails and possible flooding can be dangerous.";
-        else if (strongWind) reason = "Strong winds may make exposed mountain trails dangerous.";
-        else reason = "Visibility is very poor. Navigation may be difficult.";
-    } else if (highRainChance || windSpeed >= 30 || poorVisibility || extremeHeat) {
-        status = "Hike with Caution";
-        color = "#d97706";
-        icon = "🟡";
-
-        if (highRainChance) reason = "Rain is likely in the next 12 hours. Check the forecast and trail conditions.";
-        else if (windSpeed >= 30) reason = "Winds are relatively strong. Be careful on exposed ridges.";
-        else if (poorVisibility) reason = "Visibility is reduced. Prepare for possible fog or poor visibility.";
-        else reason = "High heat may increase the risk of dehydration and heat exhaustion.";
-    }
-
-    const statusElement = document.getElementById("hikingStatus");
-    const reasonElement = document.getElementById("hikingReason");
-    if (statusElement && reasonElement) {
-        statusElement.textContent = `${icon} ${status}`;
-        statusElement.style.color = color;
-        reasonElement.textContent = reason;
-    }
-}
-
-// ==========================================
-// EVENT LISTENERS
-// ==========================================
-
-document.getElementById("searchButton").addEventListener("click", searchMountain);
-searchInput.addEventListener("input", renderSuggestions);
-
-searchInput.addEventListener("keydown", event => {
-    if (event.key === "ArrowDown") {
-        event.preventDefault();
-        if (suggestionBox.classList.contains("hidden")) renderSuggestions();
-        moveSuggestion(1);
-    } else if (event.key === "ArrowUp") {
-        event.preventDefault();
-        moveSuggestion(-1);
-    } else if (event.key === "Enter") {
-        event.preventDefault();
-        searchMountain();
-    } else if (event.key === "Escape") {
-        closeSuggestions();
-    }
-});
-
-difficultyFilter.addEventListener("change", renderSuggestions);
-
-document.addEventListener("click", event => {
-    if (!event.target.closest(".search-wrap")) closeSuggestions();
-});
-
-document.querySelectorAll(".chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-        searchInput.value = chip.dataset.search;
-        searchMountain();
+    el.suggestions.addEventListener("click", e => {
+        const btn = e.target.closest(".suggestion");
+        if (!btn) return;
+        const found = MOUNTAINS.find(m => m.id === btn.dataset.id);
+        if (found) selectMountain(found);
     });
-});
 
-document.getElementById("saveKeyButton").addEventListener("click", connectWeather);
-document.getElementById("apiKey").addEventListener("keydown", event => {
-    if (event.key === "Enter") connectWeather();
-});
-
-document.getElementById("toggleTrailBtn").addEventListener("click", () => {
-    trailVisible = !trailVisible;
-    if (selectedMountain) renderTrailAndElevation(selectedMountain);
-});
-
-document.getElementById("resetChecklistBtn").addEventListener("click", () => {
-    if (!selectedMountain) return;
-    const prefix = `${selectedMountain.name}::`;
-    Array.from(checkedGearSet).forEach(k => {
-        if (k.startsWith(prefix)) checkedGearSet.delete(k);
+    el.mountainInfo.addEventListener("click", e => {
+        const tabBtn = e.target.closest(".meta-tab-btn");
+        if (!tabBtn || !selectedMountain) return;
+        activeTab = tabBtn.dataset.tab;
+        renderMountainInfo(selectedMountain, buildMountainMetadata(selectedMountain));
     });
-    renderPackingChecklist();
-});
 
-// ==========================================
-// START WEBSITE
-// ==========================================
+    document.addEventListener("click", e => {
+        if (!e.target.closest(".search-wrap")) {
+            el.suggestions.classList.add("hidden");
+        }
+    });
 
-initializeMap();
+    el.chips.forEach(chip => {
+        chip.addEventListener("click", () => {
+            el.difficultyFilter.value = "all";
+            el.searchInput.value = chip.dataset.search || chip.textContent.trim();
+            runSearch();
+        });
+    });
+
+    el.toggleTrailBtn.addEventListener("click", () => {
+        if (!trailLayer) return;
+        trailVisible = !trailVisible;
+        trailLayer.setStyle({ opacity: trailVisible ? 0.9 : 0 });
+    });
+
+    el.saveKeyButton.addEventListener("click", () => {
+        const key = el.apiKeyInput.value.trim();
+        if (!key) return;
+        localStorage.setItem(STORAGE_KEYS.API_KEY, key);
+        if (selectedMountain) {
+            fetchWeather(selectedMountain, key);
+        } else {
+            el.weatherLoading.textContent = "API key saved. Search for a mountain to load its forecast.";
+        }
+    });
+
+    el.checklistGrid.addEventListener("change", e => {
+        const cb = e.target.closest("input[type='checkbox']");
+        if (!cb) return;
+        const id = cb.dataset.id;
+        if (cb.checked) checkedIds.add(id);
+        else checkedIds.delete(id);
+        localStorage.setItem(STORAGE_KEYS.CHECKED, JSON.stringify(Array.from(checkedIds)));
+        renderChecklist();
+    });
+
+    el.resetChecklistBtn.addEventListener("click", () => {
+        checkedIds.clear();
+        localStorage.removeItem(STORAGE_KEYS.CHECKED);
+        renderChecklist();
+    });
+}
+
+(function init() {
+    initMap();
+    bindEvents();
+    const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+    if (savedKey) el.apiKeyInput.value = savedKey;
+    renderChecklist();
+})();
