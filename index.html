@@ -1,615 +1,471 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#294b32">
+<meta name="description" content="Plan your next Mindanao hiking adventure with mountain search, trail maps, weather forecasts, and a smart packing checklist.">
 <title>TrailTrek PH | Mindanao Hiking Planner</title>
 
-
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+<div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+</div>
+
 <header>
-<div class="logo">🏔️ TRAILTREK <span>PH</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#explore">Explore</a>
-<a href="#weather">Weather</a>
-<a href="#checklist">Gear Checklist</a>
-<a href="#safety">Safety Tips</a>
-</nav>
+    <div class="logo">🏔️ TRAILTREK <span>PH</span></div>
+
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#weather">Weather</a>
+        <a href="#checklist">Gear Checklist</a>
+        <a href="#safety">Safety Tips</a>
+    </nav>
 </header>
-
-
 
 <!-- HERO SECTION -->
 
 <section class="hero" id="home">
 
-<div class="hero-content">
+    <div class="hero-content">
 
-<p class="tagline">YOUR ADVENTURE STARTS HERE</p>
+        <p class="tagline">YOUR ADVENTURE STARTS HERE</p>
 
+        <h1>Explore the Mountains of <span>Mindanao.</span></h1>
 
+        <p>
+            Discover beautiful hiking destinations, explore mountain
+            locations, inspect trail elevation profiles, and check the weather
+            before starting your outdoor adventure.
+        </p>
 
-<h1>Explore the Mountains of <span>Mindanao.</span></h1>
+        <a href="#explore" class="main-btn">Explore Mountains →</a>
 
+        <div class="hero-highlights">
 
+            <div class="hero-highlight">
+                <strong>📍 Mountain Explorer</strong>
+                <span>Find destinations</span>
+            </div>
 
-<p>
+            <div class="hero-highlight">
+                <strong>🌦 Weather Updates</strong>
+                <span>Plan ahead</span>
+            </div>
 
-Discover beautiful hiking destinations, explore mountain
+            <div class="hero-highlight">
+                <strong>🎒 Smart Checklist</strong>
+                <span>Pack with confidence</span>
+            </div>
 
-locations, inspect trail elevation profiles, and check the weather
+        </div>
 
-before starting your outdoor adventure.
-
-</p>
-
-
-
-<a href="#explore" class="main-btn">Explore Mountains →</a>
-
-</div>
+    </div>
 
 </section>
-
-
 
 <!-- MOUNTAIN EXPLORER -->
 
 <section class="section" id="explore">
 
+    <div class="section-title">
 
+        <p class="tagline">DISCOVER YOUR NEXT ADVENTURE</p>
 
-<div class="section-title">
+        <h2>Explore Mindanao Mountains</h2>
 
-<p class="tagline">DISCOVER YOUR NEXT ADVENTURE</p>
+        <p>
+            Search for a mountain to view trail logistics, routes,
+            elevation, and weather.
+        </p>
 
-<h2>Explore Mindanao Mountains</h2>
+    </div>
 
-<p>Search for a mountain to view trail logistics, routes, elevation, and weather.</p>
+    <div class="explorer">
 
-</div>
+        <!-- SEARCH SIDEBAR -->
 
+        <div class="sidebar">
 
+            <label for="mountainSearch">Search Mountain</label>
 
-<div class="explorer">
+            <div class="search-wrap">
 
+                <div class="search-box">
 
+                    <input
+                        type="text"
+                        id="mountainSearch"
+                        placeholder="Type a mountain or municipality..."
+                        autocomplete="off"
+                    >
 
-<!-- SEARCH SIDEBAR -->
+                    <button id="searchButton" aria-label="Search">
+                        🔍
+                    </button>
 
-<div class="sidebar">
+                </div>
 
+                <div id="suggestions" class="suggestions hidden"></div>
 
+            </div>
 
-<label for="mountainSearch">Search Mountain</label>
+            <label for="difficultyFilter">Filter Difficulty</label>
 
+            <select id="difficultyFilter">
 
+                <option value="all">All Difficulty Levels</option>
+                <option value="easy">Easy (1/9–3/9)</option>
+                <option value="intermediate">Intermediate (4/9–6/9)</option>
+                <option value="major">Major / Technical (7/9–9/9)</option>
 
-<div class="search-wrap">
+            </select>
 
-<div class="search-box">
+            <p id="searchStatus" class="status" aria-live="polite"></p>
 
-<input
+            <p class="search-hint">Try searching for:</p>
 
-type="text"
+            <div class="chips">
 
-id="mountainSearch"
+                <button class="chip" data-search="Mount Apo">Mount Apo</button>
+                <button class="chip" data-search="Kitanglad">Kitanglad</button>
+                <button class="chip" data-search="Hibok-Hibok">Hibok-Hibok</button>
+                <button class="chip" data-search="Matutum">Matutum</button>
+                <button class="chip" data-search="Bud Bongao">Bud Bongao</button>
 
-placeholder="Type a mountain or municipality..."
+            </div>
 
-autocomplete="off"
+            <div id="mountainInfo" class="mountain-info hidden"></div>
 
->
+        </div>
 
-<button id="searchButton" aria-label="Search">🔍</button>
+        <!-- MAP AND ELEVATION PROFILE -->
 
-</div>
+        <div class="map-container">
 
+            <div class="map-heading">
 
+                <span>📍 MINDANAO, PHILIPPINES</span>
 
-<div id="suggestions" class="suggestions hidden"></div>
+                <div class="map-actions">
 
-</div>
+                    <button
+                        type="button"
+                        id="toggleTrailBtn"
+                        class="map-tool-btn hidden"
+                    >
+                        🥾 Toggle Trail
+                    </button>
 
+                </div>
 
+            </div>
 
-<label for="difficultyFilter">Filter Difficulty</label>
+            <div id="map" aria-label="Interactive map of Mindanao hiking destinations"></div>
 
+            <!-- ELEVATION PROFILE -->
 
+            <div id="elevationPanel" class="elevation-panel hidden">
 
-<select id="difficultyFilter">
-        <option value="all">All Difficulty Levels</option>
-        <option value="easy">Easy (1/9–3/9)</option>
-        <option value="intermediate">Intermediate (4/9–6/9)</option>
-        <option value="major">Major / Technical (7/9–9/9)</option>
-    </select>
+                <div class="elevation-header">
 
+                    <div>
+                        <strong id="elevationTitle">📈 Trail Elevation Profile</strong>
+                        <small id="elevationSubtitle">Jump-off to Summit route profile</small>
+                    </div>
 
-<p id="searchStatus" class="status"></p>
+                    <div class="elevation-stats" id="elevationStats"></div>
 
+                </div>
 
+                <div id="elevationChartWrap" class="elevation-chart-wrap"></div>
 
-<p class="search-hint">Try searching for:</p>
+            </div>
 
+            <p class="map-caption" id="mapCaption">
+                Search for a mountain to view its map location,
+                trail route, and elevation profile.
+            </p>
 
+        </div>
 
-<div class="chips">
-
-<button class="chip" data-search="Mount Apo">Mount Apo</button>
-
-<button class="chip" data-search="Kitanglad">Kitanglad</button>
-
-<button class="chip" data-search="Hibok-Hibok">Hibok-Hibok</button>
-
-<button class="chip" data-search="Matutum">Matutum</button>
-
-<button class="chip" data-search="Bud Bongao">Bud Bongao</button>
-
-</div>
-
-
-
-<!-- RICH TABBED MOUNTAIN METADATA CARD -->
-
-<div id="mountainInfo" class="mountain-info hidden"></div>
-
-
-
-</div>
-
-
-
-<!-- MAP & ELEVATION PROFILE -->
-
-<div class="map-container">
-
-
-
-<div class="map-heading">
-
-<span>📍 MINDANAO, PHILIPPINES</span>
-
-<div class="map-actions">
-
-<button type="button" id="toggleTrailBtn" class="map-tool-btn hidden">
-
-🥾 Toggle Trail
-
-</button>
-
-</div>
-
-</div>
-
-
-
-<div id="map"></div>
-
-
-
-<!-- ELEVATION PROFILE PANEL -->
-
-<div id="elevationPanel" class="elevation-panel hidden">
-
-<div class="elevation-header">
-
-<div>
-
-<strong id="elevationTitle">📈 Trail Elevation Profile</strong>
-
-<small id="elevationSubtitle">Jump-off to Summit route profile</small>
-
-</div>
-
-<div class="elevation-stats" id="elevationStats"></div>
-
-</div>
-
-<div id="elevationChartWrap" class="elevation-chart-wrap"></div>
-
-</div>
-
-
-
-<p class="map-caption" id="mapCaption">
-
-Search for a mountain to view its map location, trail route, and elevation profile.
-
-</p>
-
-
-
-</div>
-
-
-
-</div>
+    </div>
 
 </section>
-
-
 
 <!-- WEATHER SECTION -->
 
 <section class="section weather-section" id="weather">
 
+    <div class="section-title">
 
+        <p class="tagline">PLAN BEFORE YOU HIKE</p>
 
-<div class="section-title">
+        <h2>Mountain Weather Forecast</h2>
 
-<p class="tagline">PLAN BEFORE YOU HIKE</p>
+        <p>Check current weather conditions and the five-day forecast.</p>
 
-<h2>Mountain Weather Forecast</h2>
+    </div>
 
-<p>Check current weather conditions and the five-day forecast.</p>
+    <div class="weather-card">
 
-</div>
+        <div class="weather-current">
 
+            <p class="weather-label">SELECTED DESTINATION</p>
 
+            <h3 id="weatherLocation">Search for a Mountain</h3>
 
-<div class="weather-card">
+            <p id="weatherRegion">Mindanao, Philippines</p>
 
+            <div id="weatherLoading">
+                Search for a mountain to check its weather.
+            </div>
 
+            <div id="weatherData" class="hidden">
 
-<div class="weather-current">
+                <div class="temperature">
+                    <span id="temperature">--</span>°C
+                </div>
 
+                <h3 id="weatherDescription">--</h3>
 
+                <p id="feelsLike">Feels like --°C</p>
 
-<p class="weather-label">SELECTED DESTINATION</p>
+                <div class="weather-details">
 
+                    <div>
+                        <span>💧 Humidity</span>
+                        <strong id="humidity">--</strong>
+                    </div>
 
+                    <div>
+                        <span>💨 Wind</span>
+                        <strong id="wind">--</strong>
+                    </div>
 
-<h3 id="weatherLocation">Search for a Mountain</h3>
+                    <div>
+                        <span>👁 Visibility</span>
+                        <strong id="visibility">--</strong>
+                    </div>
 
-<p id="weatherRegion">Mindanao, Philippines</p>
+                </div>
 
+            </div>
 
+            <p id="weatherUpdated"></p>
 
-<div id="weatherLoading">
+        </div>
 
-Search for a mountain to check its weather.
+        <div class="forecast">
 
-</div>
+            <h3>📅 Five-Day Forecast</h3>
 
+            <div id="forecastList">
+                <p>Forecast will appear here.</p>
+            </div>
 
+            <div id="hikingSuitability" class="hiking-suitability">
 
-<div id="weatherData" class="hidden">
+                <h3>🥾 Hiking Suitability</h3>
 
+                <p id="hikingStatus">Waiting for weather data...</p>
 
+                <small id="hikingReason">
+                    Select a mountain and connect your weather API.
+                </small>
 
-<div class="temperature">
+            </div>
 
-<span id="temperature">--</span>°C
+        </div>
 
-</div>
+    </div>
 
+    <!-- OPENWEATHER API -->
 
+    <div class="api-box">
 
-<h3 id="weatherDescription">--</h3>
+        <div>
+            <h3>🌤 Connect OpenWeather</h3>
+            <p>
+                Enter your OpenWeather API key to activate live weather
+                and weather-smart gear.
+            </p>
+        </div>
 
-<p id="feelsLike">Feels like --°C</p>
+        <div class="api-input">
 
+            <input
+                type="password"
+                id="apiKey"
+                placeholder="Enter your OpenWeather API key"
+                autocomplete="off"
+            >
 
+            <button id="saveKeyButton">Connect</button>
 
-<div class="weather-details">
+        </div>
 
+    </div>
 
-
-<div>
-
-<span>💧 Humidity</span>
-
-<strong id="humidity">--</strong>
-
-</div>
-
-
-
-<div>
-
-<span>💨 Wind</span>
-
-<strong id="wind">--</strong>
-
-</div>
-
-
-
-<div>
-
-<span>👁 Visibility</span>
-
-<strong id="visibility">--</strong>
-
-</div>
-
-
-
-</div>
-
-</div>
-
-
-
-<p id="weatherUpdated"></p>
-
-
-
-</div>
-
-
-
-<div class="forecast">
-
-
-
-<h3>📅 Five-Day Forecast</h3>
-
-
-
-<div id="forecastList">
-
-<p>Forecast will appear here.</p>
-
-</div>
-
-
-
-<!-- HIKING SUITABILITY -->
-
-<div id="hikingSuitability" class="hiking-suitability">
-
-<h3>🥾 Hiking Suitability</h3>
-
-<p id="hikingStatus">Waiting for weather data...</p>
-
-<small id="hikingReason">
-
-Select a mountain and connect your weather API.
-
-</small>
-
-</div>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-<!-- OPENWEATHER API KEY -->
-
-<div class="api-box">
-
-
-
-<div>
-
-<h3>🌤 Connect OpenWeather</h3>
-
-<p>Enter your OpenWeather API key to activate live weather & weather-smart gear.</p>
-
-</div>
-
-
-
-<div class="api-input">
-
-<input
-
-type="password"
-
-id="apiKey"
-
-placeholder="Enter your OpenWeather API key"
-
->
-
-<button id="saveKeyButton">Connect</button>
-
-</div>
-
-
-
-</div>
-
-
-
-<p class="api-note">
-
-Get your API key at
-
-<a href="https://openweathermap.org/api" target="_blank" rel="noopener">OpenWeather</a>.
-
-</p>
-
-
+    <p class="api-note">
+        Get your API key at
+        <a href="https://openweathermap.org/api" target="_blank" rel="noopener">
+            OpenWeather
+        </a>.
+    </p>
 
 </section>
 
-
-
-<!-- DYNAMIC PACKING CHECKLIST SECTION -->
+<!-- DYNAMIC PACKING CHECKLIST -->
 
 <section class="section checklist-section" id="checklist">
 
+    <div class="section-title">
 
+        <p class="tagline">SMART GEAR PLANNER</p>
 
-<div class="section-title">
+        <h2>Dynamic Packing Checklist</h2>
 
-<p class="tagline">SMART GEAR PLANNER</p>
+        <p id="checklistSubtitle">
+            Automatically tailored to your selected mountain's
+            difficulty, duration, and live weather forecast.
+        </p>
 
-<h2>Dynamic Packing Checklist</h2>
+    </div>
 
-<p id="checklistSubtitle">
+    <div class="checklist-card">
 
-Automatically tailored to your selected mountain's difficulty, duration, and live weather forecast.
+        <div class="checklist-top">
 
-</p>
+            <div class="checklist-badges" id="checklistBadges">
+                <span class="badge">⛰️ Select a mountain above</span>
+            </div>
 
-</div>
+            <div class="checklist-progress-wrap">
 
+                <span id="checklistProgressText">0 / 0 packed</span>
 
+                <div class="progress-bar">
+                    <div
+                        id="checklistProgressFill"
+                        class="progress-fill"
+                        style="width: 0%"
+                    ></div>
+                </div>
 
-<div class="checklist-card">
+                <button type="button" id="resetChecklistBtn" class="reset-btn">
+                    Reset
+                </button>
 
-<div class="checklist-top">
+            </div>
 
-<div class="checklist-badges" id="checklistBadges">
+        </div>
 
-<span class="badge">⛰️ Select a mountain above</span>
+        <div id="checklistGrid" class="checklist-grid">
 
-</div>
+            <p class="checklist-placeholder">
+                Select any mountain in the explorer to generate
+                a customized gear checklist.
+            </p>
 
-<div class="checklist-progress-wrap">
+        </div>
 
-<span id="checklistProgressText">0 / 0 packed</span>
+        <p class="checklist-advisory">
+            ⚠️ Local LGU/DENR permit rules, fees, and trail closures
+            in Mindanao can change seasonally — confirm current entry
+            requirements directly with the municipal tourism office
+            or DENR-PAMB before departing.
+        </p>
 
-<div class="progress-bar">
-
-<div id="checklistProgressFill" class="progress-fill" style="width: 0%"></div>
-
-</div>
-
-<button type="button" id="resetChecklistBtn" class="reset-btn">Reset</button>
-
-</div>
-
-</div>
-
-
-
-<div id="checklistGrid" class="checklist-grid">
-
-<p class="checklist-placeholder">
-
-Select any mountain in the explorer to generate a customized gear checklist.
-
-</p>
-
-</div>
-
-
-
-<p class="checklist-advisory">
-
-⚠️ Local LGU/DENR permit rules, fees, and trail closures in Mindanao can change seasonally — confirm current entry requirements directly with the municipal tourism office or DENR-PAMB before departing.
-
-</p>
-
-</div>
-
-
+    </div>
 
 </section>
-
-
 
 <!-- SAFETY SECTION -->
 
 <section class="section safety-section" id="safety">
 
+    <div class="section-title">
 
+        <p class="tagline">HIKE SMART AND STAY SAFE</p>
 
-<div class="section-title">
+        <h2>Prepare Before You Explore</h2>
 
-<p class="tagline">HIKE SMART AND STAY SAFE</p>
+    </div>
 
-<h2>Prepare Before You Explore</h2>
+    <div class="safety-grid">
 
-</div>
+        <div class="safety-card">
 
+            <h3>🎒 Pack Your Essentials</h3>
 
+            <p>
+                Bring enough water, food, first-aid supplies,
+                extra clothes, and hiking equipment.
+            </p>
 
-<div class="safety-grid">
+        </div>
 
+        <div class="safety-card">
 
+            <h3>🌦 Check the Weather</h3>
 
-<div class="safety-card">
+            <p>
+                Check weather forecasts before hiking.
+                Avoid climbing during dangerous weather conditions.
+            </p>
 
-<h3>🎒 Pack Your Essentials</h3>
+        </div>
 
-<p>
+        <div class="safety-card">
 
-Bring enough water, food, first-aid supplies,
+            <h3>🧭 Know Your Trail</h3>
 
-extra clothes, and hiking equipment.
+            <p>
+                Research the mountain, secure necessary permits,
+                and coordinate with local guides.
+            </p>
 
-</p>
+        </div>
 
-</div>
-
-
-
-<div class="safety-card">
-
-<h3>🌦 Check the Weather</h3>
-
-<p>
-
-Check weather forecasts before hiking.
-
-Avoid climbing during dangerous weather conditions.
-
-</p>
-
-</div>
-
-
-
-<div class="safety-card">
-
-<h3>🧭 Know Your Trail</h3>
-
-<p>
-
-Research the mountain, secure necessary permits,
-
-and coordinate with local guides.
-
-</p>
-
-</div>
-
-
-
-</div>
-
-
+    </div>
 
 </section>
 
-
+<!-- FOOTER -->
 
 <footer>
 
-<h3>🏔️ TRAILTREK PH</h3>
+    <h3>🏔️ TRAILTREK PH</h3>
 
-<p>Discover Mindanao. Explore Responsibly.</p>
+    <p>Discover Mindanao. Explore Responsibly.</p>
 
-<p>© 2026 TrailTrek PH | Hiking Adventure Planner</p>
+    <p>© 2026 TrailTrek PH | Hiking Adventure Planner</p>
 
 </footer>
 
+<!-- BACK TO TOP BUTTON -->
 
+<button
+    type="button"
+    id="backToTop"
+    class="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+>
+    ↑
+</button>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script src="script.js"></script>
 
-
-
 </body>
-
 </html>
-

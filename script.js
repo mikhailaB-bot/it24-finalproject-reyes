@@ -638,12 +638,47 @@ const el = {
 // LEAFLET MAP
 // ==========================================
 
+
 function initMap() {
-    map = L.map("map", { zoomControl: true }).setView([7.55, 125.0], 7);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18,
-        attribution: "&copy; OpenStreetMap contributors"
+
+    // Initialize Leaflet map
+    map = L.map("map", {
+        zoomControl: true
+    }).setView([7.55, 125.0], 7);
+
+    // Regular street map
+    const streetLayer = L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    );
+
+    // Satellite imagery
+    const satelliteLayer = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+        maxNativeZoom: 17,
+        maxZoom: 19,
+        attribution: "Tiles &copy; Esri"
+    }
+);
+
+    // Set satellite as the default map
+    satelliteLayer.addTo(map);
+
+    // Add map layer switcher
+    const baseMaps = {
+        "🛰 Satellite": satelliteLayer,
+        "🗺 Street Map": streetLayer
+    };
+
+    L.control.layers(baseMaps, null, {
+        collapsed: false,
+        position: "topright"
     }).addTo(map);
+
 }
 
 function renderMapForMountain(mountain, meta) {
@@ -1184,7 +1219,7 @@ function bindEvents() {
     el.toggleTrailBtn.addEventListener("click", () => {
         if (!trailLayer) return;
         trailVisible = !trailVisible;
-        trailLayer.setStyle({ opacity: trailVisible ? 0.9 : 0 });
+        trailLayer.setStyle({ ACopacity: trailVisible ? 0.9 : 0 });
     });
 
     el.saveKeyButton.addEventListener("click", () => {
@@ -1221,4 +1256,95 @@ function bindEvents() {
     const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
     if (savedKey) el.apiKeyInput.value = savedKey;
     renderChecklist();
+})();
+
+
+// ==========================================
+// TRAILTREK PH - UI ENHANCEMENTS
+// ==========================================
+
+(function initUIEnhancements() {
+
+    const progress = document.getElementById("scrollProgress");
+    const backToTop = document.getElementById("backToTop");
+
+    const navLinks = Array.from(
+        document.querySelectorAll("header nav a")
+    );
+
+    const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+    function updatePageUI() {
+
+        // Scroll progress
+        const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        const percent = scrollable > 0
+            ? (window.scrollY / scrollable) * 100
+            : 0;
+
+        if (progress) {
+            progress.style.width = `${percent}%`;
+        }
+
+        // Back to top visibility
+        if (backToTop) {
+            backToTop.classList.toggle(
+                "visible",
+                window.scrollY > 450
+            );
+        }
+
+        // Active navigation link
+        let current = sections[0];
+
+        for (const section of sections) {
+            if (window.scrollY >= section.offsetTop - 150) {
+                current = section;
+            }
+        }
+
+        navLinks.forEach(link => {
+
+            const isActive =
+                current &&
+                link.getAttribute("href") === `#${current.id}`;
+
+            link.classList.toggle("active", Boolean(isActive));
+
+            if (isActive) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+
+        });
+    }
+
+    // Update when scrolling or resizing
+    window.addEventListener(
+        "scroll",
+        updatePageUI,
+        { passive: true }
+    );
+
+    window.addEventListener("resize", updatePageUI);
+
+    updatePageUI();
+
+    // Back to top click
+    if (backToTop) {
+        backToTop.addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+    }
+
 })();

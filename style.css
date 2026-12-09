@@ -1099,3 +1099,759 @@ footer p {
         max-width: none;
     }
 }
+
+
+/* ==========================================
+   TRAILTREK PH - UI ENHANCEMENT LAYER
+   Keeps the original green / cream visual theme
+   ========================================== */
+
+:root {
+    --green: #527b59;
+    --dark: #294b32;
+    --cream: #fbfaf4;
+    --soft-shadow: 0 12px 32px rgba(35, 65, 42, 0.09);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: #dcebd7;
+    color: var(--dark);
+}
+
+:focus-visible {
+    outline: 3px solid #d9a441 !important;
+    outline-offset: 3px;
+}
+
+/* Scroll progress bar */
+
+.scroll-progress-track {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 2000;
+    pointer-events: none;
+    background: transparent;
+}
+
+.scroll-progress-bar {
+    width: 0;
+    height: 100%;
+    background: #d9a441;
+    transition: width 0.08s linear;
+}
+
+/* Navigation */
+
+header {
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.94);
+    transition: box-shadow 0.25s ease;
+}
+
+nav a {
+    position: relative;
+    padding: 7px 0;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--green);
+    transition: width 0.22s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+nav a.active {
+    color: var(--dark);
+}
+
+/* Hero section */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 570px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 110px;
+    background: linear-gradient(
+        transparent,
+        rgba(15, 35, 22, 0.25)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-content {
+    animation: heroEnter 0.75s ease both;
+}
+
+.hero .main-btn {
+    border-radius: 7px;
+    padding: 14px 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.hero .main-btn:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Hero highlights */
+
+.hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.hero-highlight {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.11);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    font-size: 11px;
+}
+
+.hero-highlight strong {
+    display: block;
+    font-size: 12px;
+}
+
+.hero-highlight span {
+    color: #e0eadc;
+    font-size: 9px;
+}
+
+/* Cards and containers */
+
+.sidebar,
+.map-container,
+.weather-card,
+.checklist-card,
+.api-box,
+.safety-card {
+    border-radius: 13px;
+    box-shadow: var(--soft-shadow);
+}
+
+.sidebar,
+.map-container {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sidebar:hover,
+.map-container:hover {
+    border-color: #cbdac7;
+}
+
+/* Search */
+
+.search-box,
+.sidebar select,
+.api-input input {
+    border-radius: 8px;
+}
+
+.search-box:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(82, 123, 89, 0.12);
+}
+
+.search-box button,
+.api-input button {
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.search-box button:hover,
+.api-input button:hover {
+    transform: translateY(-1px);
+}
+
+.chip {
+    padding: 7px 12px;
+    transition: color 0.2s ease, background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.chip:hover {
+    border-color: var(--green);
+}
+
+.mountain-info {
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+    padding-top: 18px;
+}
+
+.meta-stat-box,
+.meta-detail-block,
+.gear-group,
+.forecast-day {
+    border-radius: 9px;
+}
+
+.meta-tab-btn {
+    padding: 9px 5px;
+}
+
+.meta-tab-btn:focus-visible,
+.chip:focus-visible,
+.map-tool-btn:focus-visible {
+    outline-offset: 2px;
+}
+
+/* Map */
+
+#map {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.map-container {
+    padding: 18px;
+}
+
+.map-heading {
+    min-height: 28px;
+}
+
+/* Weather */
+
+.weather-card {
+    padding: clamp(20px, 3vw, 34px);
+}
+
+.weather-current,
+.forecast {
+    min-width: 0;
+}
+
+.temperature {
+    letter-spacing: -2px;
+}
+
+.forecast-day {
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.forecast-day:hover {
+    transform: translateY(-3px);
+    border-color: #dce8d8;
+    background: #edf4e9;
+}
+
+.hiking-suitability {
+    border-radius: 10px;
+}
+
+/* Packing checklist */
+
+.checklist-card {
+    padding: clamp(18px, 3vw, 30px);
+}
+
+.progress-bar {
+    height: 9px;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    border-radius: inherit;
+}
+
+.gear-group {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gear-group:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(35, 65, 42, 0.06);
+}
+
+.gear-item {
+    border-radius: 5px;
+    padding: 7px 5px;
+}
+
+.gear-item input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+}
+
+/* Safety cards */
+
+.safety-card {
+    border-radius: 12px;
+    padding: 27px;
+}
+
+.safety-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Back to top button */
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1500;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--dark);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(20, 45, 27, 0.24);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease,
+        visibility 0.2s ease, background 0.2s ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--green);
+}
+
+/* Animations */
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 960px) {
+    .hero {
+        min-height: 520px;
+    }
+
+    .explorer {
+        gap: 18px;
+    }
+
+    .weather-card {
+        gap: 22px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    header {
+        align-items: center;
+        position: sticky;
+        gap: 9px;
+    }
+
+    nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 2px 2px 7px;
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 55px 7%;
+    }
+
+    .hero-highlights {
+        gap: 8px;
+    }
+
+    .hero-highlight {
+        flex: 1 1 135px;
+        padding: 8px 10px;
+    }
+
+    .map-container {
+        padding: 12px;
+    }
+
+    .weather-card {
+        padding: 18px;
+    }
+
+    .weather-details {
+        gap: 15px;
+    }
+
+    .checklist-progress-wrap {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .progress-bar {
+        flex: 1;
+        min-width: 90px;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+/* ==========================================
+   TRAILTREK PH - STRONG FONT SIZE OVERRIDE
+   ========================================== */
+
+/* General text */
+body {
+    font-size: 16px !important;
+    line-height: 1.7;
+}
+
+/* Navigation */
+body header nav a {
+    font-size: 15px !important;
+}
+
+/* Headings */
+body h1 {
+    font-size: clamp(38px, 5vw, 60px) !important;
+}
+
+body h2 {
+    font-size: clamp(28px, 3vw, 36px) !important;
+}
+
+body h3 {
+    font-size: 21px !important;
+}
+
+/* Hero */
+body .hero-content > p:not(.tagline) {
+    font-size: 17px !important;
+}
+
+body .hero .tagline,
+body .tagline {
+    font-size: 13px !important;
+}
+
+/* Section descriptions */
+body .section-title > p:last-child {
+    font-size: 16px !important;
+}
+
+/* Search panel */
+body .sidebar label {
+    font-size: 15px !important;
+}
+
+body .search-box input,
+body .sidebar select {
+    font-size: 15px !important;
+}
+
+body .search-box button {
+    font-size: 16px !important;
+}
+
+body .search-hint,
+body .status {
+    font-size: 14px !important;
+}
+
+body .chip {
+    font-size: 13px !important;
+}
+
+/* Search suggestions */
+body .suggestion strong {
+    font-size: 14px !important;
+}
+
+body .suggestion small,
+body .suggestion-empty,
+body .suggestion-more {
+    font-size: 13px !important;
+}
+
+/* Mountain information */
+body .mountain-info h4 {
+    font-size: 19px !important;
+}
+
+body .mountain-region-sub,
+body .meta-tab-panel,
+body .meta-detail-block p {
+    font-size: 14px !important;
+}
+
+body .difficulty-pill,
+body .meta-pill,
+body .meta-tab-btn {
+    font-size: 13px !important;
+}
+
+body .meta-stat-box span,
+body .meta-detail-block strong,
+body .permit-advisory-note,
+body .info-note {
+    font-size: 13px !important;
+}
+
+body .meta-stat-box strong {
+    font-size: 15px !important;
+}
+
+/* Map */
+body .map-heading {
+    font-size: 13px !important;
+}
+
+body .map-tool-btn {
+    font-size: 13px !important;
+}
+
+body .map-caption {
+    font-size: 14px !important;
+}
+
+body .elevation-header strong {
+    font-size: 15px !important;
+}
+
+body .elevation-header small,
+body .elevation-stats {
+    font-size: 13px !important;
+}
+
+/* Weather */
+body .weather-label {
+    font-size: 13px !important;
+}
+
+body .weather-current > p,
+body #weatherLoading {
+    font-size: 15px !important;
+}
+
+body .temperature {
+    font-size: 54px !important;
+}
+
+body .weather-details span {
+    font-size: 13px !important;
+}
+
+body .weather-details strong {
+    font-size: 16px !important;
+}
+
+body .forecast h3,
+body .hiking-suitability h3 {
+    font-size: 19px !important;
+}
+
+body .forecast-day span,
+body .forecast-day small {
+    font-size: 13px !important;
+}
+
+body .forecast-day strong {
+    font-size: 16px !important;
+}
+
+body #hikingStatus {
+    font-size: 17px !important;
+}
+
+body #hikingReason {
+    font-size: 14px !important;
+}
+
+/* OpenWeather API */
+body .api-box h3 {
+    font-size: 19px !important;
+}
+
+body .api-box p,
+body .api-note {
+    font-size: 14px !important;
+}
+
+body .api-input input,
+body .api-input button {
+    font-size: 14px !important;
+}
+
+/* Checklist */
+body .checklist-progress-wrap {
+    font-size: 14px !important;
+}
+
+body .badge {
+    font-size: 13px !important;
+}
+
+body .reset-btn {
+    font-size: 13px !important;
+}
+
+body .gear-group h4 {
+    font-size: 16px !important;
+}
+
+body .gear-item {
+    font-size: 15px !important;
+}
+
+body .gear-tag {
+    font-size: 12px !important;
+}
+
+body .checklist-placeholder,
+body .checklist-advisory {
+    font-size: 14px !important;
+}
+
+/* Safety cards */
+body .safety-card h3 {
+    font-size: 19px !important;
+}
+
+body .safety-card p {
+    font-size: 15px !important;
+}
+
+/* Buttons */
+body button,
+body .main-btn {
+    font-size: 15px !important;
+}
+
+/* Footer */
+body footer p {
+    font-size: 14px !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    body {
+        font-size: 15px !important;
+    }
+
+    body h1 {
+        font-size: 36px !important;
+    }
+
+    body h2 {
+        font-size: 27px !important;
+    }
+
+    body h3 {
+        font-size: 19px !important;
+    }
+
+    body .hero-content > p:not(.tagline) {
+        font-size: 16px !important;
+    }
+
+    body .gear-item {
+        font-size: 15px !important;
+    }
+
+    body .map-caption,
+    body .section-title > p:last-child {
+        font-size: 14px !important;
+    }
+}
+
+
+/* Satellite and street map switcher */
+
+.leaflet-control-layers {
+    border: 1px solid #dce8d8 !important;
+    border-radius: 8px !important;
+    padding: 8px !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15) !important;
+    font-family: Arial, sans-serif;
+    font-size: 13px !important;
+    color: #294b32;
+}
+
+.leaflet-control-layers label {
+    padding: 5px;
+    cursor: pointer;
+}
+
+.leaflet-control-layers-selector {
+    accent-color: #527b59;
+}
+
