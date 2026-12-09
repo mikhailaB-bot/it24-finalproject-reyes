@@ -583,17 +583,27 @@ const STORAGE_KEYS = {
     CHECKED: "trailtrek_checked_items"
 };
 
+const supabase = window.supabaseClient;
+let currentUser = null;
 let selectedMountain = null;
 let currentWeather = null;
 let activeTab = "overview";
+let activePage = "home";
 let highlightedIndex = -1;
 let map = null;
 let marker = null;
 let trailLayer = null;
 let trailVisible = true;
-let checkedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKED) || "[]"));
+let checkedIds = new Set();
 
 const el = {
+    navHomeBtn: document.getElementById("navHomeBtn"),
+    navPlannerBtn: document.getElementById("navPlannerBtn"),
+    enterPlannerBtn: document.getElementById("enterPlannerBtn"),
+    jumpSignInBtn: document.getElementById("jumpSignInBtn"),
+    homePage: document.getElementById("homePage"),
+    plannerWorkspace: document.getElementById("plannerWorkspace"),
+
     searchInput: document.getElementById("mountainSearch"),
     searchButton: document.getElementById("searchButton"),
     suggestions: document.getElementById("suggestions"),
@@ -633,6 +643,177 @@ const el = {
     resetChecklistBtn: document.getElementById("resetChecklistBtn"),
     checklistGrid: document.getElementById("checklistGrid")
 };
+
+const authEl = {
+    form: document.getElementById("emailAuthForm"),
+    emailInput: document.getElementById("authEmail"),
+    passwordInput: document.getElementById("authPassword"),
+    signUpBtn: document.getElementById("signUpEmailBtn"),
+    googleBtn: document.getElementById("googleSignInBtn"),
+    userBox: document.getElementById("authUserBox"),
+    userLabel: document.getElementById("authUserLabel"),
+    changeAccountBtn: document.getElementById("changeAccountBtn"),
+    signOutBtn: document.getElementById("signOutBtn"),
+    message: document.getElementById("authMessage")
+};
+
+// ==========================================
+// PAGE NAVIGATION (HOME <-> PLANNER)
+// ==========================================
+
+function showPage(page) {
+    activePage = page;
+    const isPlanner = page === "planner";
+
+    el.homePage?.classList.toggle("hidden", isPlanner);
+    el.plannerWorkspace?.classList.toggle("hidden", !isPlanner);
+    el.navHomeBtn?.classList.toggle("active", !isPlanner);
+    el.navPlannerBtn?.classList.toggle("active", isPlanner);
+
+    if (isPlanner && map) {
+        setTimeout(() => map.invalidateSize(), 60);
+    }
+}
+
+// ==========================================
+// SUPABASE AUTH (SIGN IN / LOG OUT / CHANGE ACCOUNT)
+// ==========================================
+
+function getCheckedStorageKey() {
+    const scope = currentUser ? currentUser.id : "guest";
+    return `${STORAGE_KEYS.CHECKED}_${scope}`;
+}
+
+function loadCheckedSet() {
+    return new Set(JSON.parse(localStorage.getItem(getCheckedStorageKey()) || "[]"));
+}
+
+function saveCheckedSet() {
+    localStorage.setItem(getCheckedStorageKey(), JSON.stringify(Array.from(checkedIds)));
+}
+
+function setAuthMessage(text, isError = false) {
+    if (!authEl.message) return;
+    authEl.message.textContent = text;
+    authEl.message.classList.toggle("error", isError);
+}
+
+function renderAuthUI() {
+    if (!authEl.form || !authEl.userBox) return;
+    if (currentUser) {
+        authEl.form.classList.add("hidden");
+        authEl.userBox.classList.remove("hidden");
+        const displayName = currentUser.user_metadata?.full_name || currentUser.email || "Hiker";
+        authEl.userLabel.textContent = `🥾 ${displayName}`;
+    } else {
+        authEl.form.classList.remove("hidden");
+        authEl.userBox.classList.add("hidden");
+        authEl.userLabel.textContent = "";
+    }
+}
+
+async function handleEmailSignIn(e) {
+    e.preventDefault();
+    if (!supabase) return;
+
+    const email = authEl.emailInput.value.trim();
+    const password = authEl.passwordInput.value;
+    setAuthMessage("Signing in...");
+
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+        setAuthMessage(error.message, true);
+        return;
+    }
+
+    authEl.form.reset();
+    setAuthMessage("Signed in.");
+}
+
+async function handleEmailSignUp() {
+    if (!supabase) return;
+
+    const email = authEl.emailInput.value.trim();
+    const password = authEl.passwordInput.value;
+    if (!email || !password) {
+        setAuthMessage("Enter an email and password first.", true);
+        return;
+    }
+
+    setAuthMessage("Creating account...");
+    const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: window.location.origin + window.location.pathname }
+    });
+
+    if (error) {
+        setAuthMessage(error.message, true);
+        return;
+    }
+
+    if (!data.session) {
+        setAuthMessage("Check your email to confirm your account, then sign in.");
+    } else {
+        authEl.form.reset();
+        setAuthMessage("Account created and signed in.");
+    }
+}
+
+async function handleGoogleSignIn() {
+    if (!supabase) return;
+    setAuthMessage("Redirecting to Google...");
+
+    const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+            redirectTo: window.location.origin + window.location.pathname
+        }
+    });
+
+    if (error) {
+        setAuthMessage(error.message, true);
+    }
+}
+
+async function signOutCurrentSession(promptForNewAccount = false) {
+    if (supabase) {
+        const { error } = await supabase.auth.signOut();
+        if (error) {
+            setAuthMessage(error.message, true);
+            return;
+        }
+    }
+
+    currentUser = null;
+    checkedIds = loadCheckedSet();
+    renderAuthUI();
+    renderChecklist();
+
+    if (promptForNewAccount) {
+        setAuthMessage("Signed out. Enter another account's credentials or choose Google.");
+        authEl.emailInput?.focus();
+    } else {
+        setAuthMessage("Logged out.");
+    }
+}
+
+function bindAuthEvents() {
+    authEl.form?.addEventListener("submit", handleEmailSignIn);
+    authEl.signUpBtn?.addEventListener("click", handleEmailSignUp);
+    authEl.googleBtn?.addEventListener("click", handleGoogleSignIn);
+    authEl.signOutBtn?.addEventListener("click", () => signOutCurrentSession(false));
+    authEl.changeAccountBtn?.addEventListener("click", () => signOutCurrentSession(true));
+
+    if (!supabase) return;
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+        currentUser = session?.user || null;
+        checkedIds = loadCheckedSet();
+        renderAuthUI();
+        renderChecklist();
+    });
+}
 
 // ==========================================
 // LEAFLET MAP
@@ -866,6 +1047,7 @@ function updateSuggestionHighlight(items) {
 }
 
 function selectMountain(mountain) {
+    showPage("planner");
     selectedMountain = mountain;
     activeTab = "overview";
     const meta = buildMountainMetadata(mountain);
@@ -894,6 +1076,7 @@ function selectMountain(mountain) {
 }
 
 function runSearch() {
+    showPage("planner");
     const matches = getFilteredMountains();
     if (!matches.length) {
         el.searchStatus.classList.add("error");
@@ -1119,6 +1302,17 @@ function updateChecklistProgress(items) {
 // ==========================================
 
 function bindEvents() {
+    el.navHomeBtn?.addEventListener("click", () => showPage("home"));
+    el.navPlannerBtn?.addEventListener("click", () => showPage("planner"));
+    el.enterPlannerBtn?.addEventListener("click", () => showPage("planner"));
+    el.jumpSignInBtn?.addEventListener("click", () => {
+        if (currentUser) {
+            signOutCurrentSession(true);
+        } else {
+            authEl.emailInput?.focus();
+        }
+    });
+
     el.searchInput.addEventListener("input", renderSuggestions);
 
     el.searchInput.addEventListener("keydown", e => {
@@ -1204,20 +1398,24 @@ function bindEvents() {
         const id = cb.dataset.id;
         if (cb.checked) checkedIds.add(id);
         else checkedIds.delete(id);
-        localStorage.setItem(STORAGE_KEYS.CHECKED, JSON.stringify(Array.from(checkedIds)));
+        saveCheckedSet();
         renderChecklist();
     });
 
     el.resetChecklistBtn.addEventListener("click", () => {
         checkedIds.clear();
-        localStorage.removeItem(STORAGE_KEYS.CHECKED);
+        saveCheckedSet();
         renderChecklist();
     });
 }
 
 (function init() {
+    checkedIds = loadCheckedSet();
     initMap();
     bindEvents();
+    bindAuthEvents();
+    renderAuthUI();
+    showPage("home");
     const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
     if (savedKey) el.apiKeyInput.value = savedKey;
     renderChecklist();
